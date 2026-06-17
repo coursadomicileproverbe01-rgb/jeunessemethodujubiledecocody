@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OJJC - Organisation de la Jeunesse du Jubilé de Cocody</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--rouge:#C0392B;--vert:#1A7A3C;--jaune:#F4C30A;--rouge-light:rgba(192,57,43,0.12);--vert-light:rgba(26,122,60,0.12);--jaune-light:rgba(244,195,10,0.15);--bg:#F8F6F0;--texte:#1C1C1C;--texte-muted:#6B6B6B;--ombre:0 8px 40px rgba(0,0,0,0.10);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texte);overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-thumb{background:var(--vert);border-radius:4px;}
+nav{position:sticky;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;padding:0.9rem 2.5rem;background:rgba(255,255,255,0.97);backdrop-filter:blur(14px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--rouge),var(--jaune),var(--vert)) 1;box-shadow:0 2px 20px rgba(0,0,0,0.08);}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;}
+.nav-brand img{height:45px;width:auto;border-radius:8px;}
+.nav-brand-text{display:flex;flex-direction:column;}
+.nav-brand-eglise{font-size:0.7rem;font-weight:700;color:var(--vert);letter-spacing:1px;}
+.nav-brand-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:var(--rouge);line-height:1.2;}
+.nav-brand-sub{font-size:0.6rem;color:var(--texte-muted);letter-spacing:1px;text-transform:uppercase;}
+.nav-links{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;}
+.nav-btn{padding:0.5rem 1.1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;transition:all 0.25s;border:none;letter-spacing:0.4px;}
+.nav-btn-ghost{background:transparent;color:var(--texte-muted);border:1.5px solid rgba(0,0,0,0.15);}
+.nav-btn-ghost:hover{border-color:var(--rouge);color:var(--rouge);}
+.nav-btn-primary{background:var(--rouge);color:#fff;}
+.nav-btn-primary:hover{background:#a93226;transform:translateY(-1px);}
+.nav-btn-admin{background:var(--vert);color:#fff;}
+.nav-btn-admin:hover{background:#145a30;transform:translateY(-1px);}
+.page{display:none;}.page.active{display:block;}
+.hero{min-height:80vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:4rem 2rem;background:linear-gradient(160deg,rgba(255,255,255,0.92),rgba(253,249,238,0.92),rgba(240,250,244,0.92)), url('https://images.pexels.com/photos/852381/pexels-photo-852381.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');background-size:cover;background-position:center;}
+.hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.3);z-index:0;}
+.hero > *{position:relative;z-index:1;}
+.hero-dec{position:absolute;border-radius:50%;pointer-events:none;}
+.hero-dec-1{width:500px;height:500px;top:-100px;right:-150px;background:radial-gradient(circle,rgba(244,195,10,0.14),transparent 70%);}
+.hero-dec-2{width:400px;height:400px;bottom:-80px;left:-100px;background:radial-gradient(circle,rgba(26,122,60,0.09),transparent 70%);}
+.hero-content{max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--rouge-light),var(--jaune-light));border:1px solid rgba(192,57,43,0.2);border-radius:50px;padding:0.4rem 1.1rem;font-size:0.77rem;font-weight:700;color:var(--rouge);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3.1rem);font-weight:900;line-height:1.1;margin-bottom:1rem;}
+.word-vert{color:var(--vert);}.word-rouge{color:var(--rouge);}
+.hero-welcome{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--vert);margin-bottom:0.5rem;}
+.hero-sub{font-size:1rem;color:var(--texte-muted);line-height:1.6;margin-bottom:0.75rem;text-align:justify;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.btn-hero{padding:0.85rem 2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.3s;border:none;}
+.btn-hero-main{background:linear-gradient(135deg,var(--rouge),#e74c3c);color:#fff;}
+.btn-hero-main:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(192,57,43,0.4);}
+.btn-hero-sec{background:transparent;color:var(--vert);border:2px solid var(--vert);}
+.btn-hero-sec:hover{background:var(--vert);color:#fff;transform:translateY(-3px);}
+.verset{border-left:4px solid var(--jaune);background:rgba(244,195,10,0.1);padding:0.5rem 1rem;border-radius:0 12px 12px 0;margin-bottom:1rem;font-style:italic;}
+.mockup-card-preview{width:270px;border-radius:16px;border:4px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,var(--vert),var(--jaune),#fff) border-box;box-shadow:0 20px 60px rgba(0,0,0,0.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;position:relative;overflow:hidden;transform:rotate(2deg);transition:transform 0.3s;}
+.mockup-card-preview:hover{transform:rotate(0deg) scale(1.03);}
+.mockup-wm{position:absolute;font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:rgba(26,122,60,0.05);}
+.mockup-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--vert),var(--jaune));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;margin-bottom:0.75rem;}
+.mockup-name{font-family:'Playfair Display',serif;font-weight:700;font-size:0.93rem;margin-bottom:0.2rem;}
+.mockup-role{font-size:0.68rem;color:var(--vert);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.75rem;}
+.mockup-bands{display:flex;gap:0.3rem;}
+.mockup-band{height:5px;width:38px;border-radius:3px;}
+.stats-section{background:linear-gradient(135deg,var(--vert),#145a30 40%,#0e3d20);padding:3rem 2rem;}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2rem;text-align:center;}
+.stat-item{color:#fff;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;}
+.stat-lbl{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;opacity:0.8;margin-top:0.25rem;}
+.section{padding:5rem 2rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{display:inline-block;background:var(--vert-light);color:var(--vert);font-size:0.73rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.35rem 1rem;border-radius:50px;margin-bottom:0.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:0.5rem;}
+.section-sub{color:var(--texte-muted);font-size:0.97rem;}
+.bar-deco{width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--rouge),var(--jaune),var(--vert));margin:0.75rem auto 0;}
+.activites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.activite-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--ombre);transition:transform 0.25s;}
+.activite-card:hover{transform:translateY(-4px);}
+.activite-media{width:100%;height:180px;object-fit:cover;display:block;}
+.activite-media-placeholder{width:100%;height:180px;background:linear-gradient(135deg,var(--vert-light),var(--jaune-light));display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.activite-body{padding:1.25rem;}
+.activite-date{font-size:0.72rem;font-weight:700;color:var(--vert);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.4rem;}
+.activite-titre{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:0.5rem;}
+.activite-desc{font-size:0.85rem;color:var(--texte-muted);}
+.presidents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;}
+.president-card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:var(--ombre);border-top:4px solid var(--vert);text-align:center;transition:transform 0.25s;}
+.president-card:hover{transform:translateY(-3px);}
+.president-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--vert),var(--jaune));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;margin:0 auto 0.75rem;overflow:hidden;}
+.president-avatar img{width:100%;height:100%;object-fit:cover;}
+.president-nom{font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;margin-bottom:0.25rem;}
+.president-periode{font-size:0.78rem;color:var(--vert);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.4rem;}
+.president-note{font-size:0.78rem;color:var(--texte-muted);}
+footer{background:linear-gradient(135deg,#1a1a1a,#2c2c2c);padding:3.5rem 2rem;text-align:center;color:#fff;}
+.footer-inner{max-width:700px;margin:0 auto;}
+.footer-logo{display:flex;justify-content:center;margin-bottom:1rem;}
+.footer-logo img{height:50px;}
+.footer-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;margin-bottom:0.5rem;}
+.footer-sub{color:rgba(255,255,255,0.55);font-size:0.9rem;margin-bottom:1.75rem;}
+.btn-contact{display:inline-flex;align-items:center;gap:0.75rem;background:linear-gradient(135deg,var(--vert),#27ae60);color:#fff;padding:1rem 2.5rem;border-radius:50px;font-size:1.1rem;font-weight:800;text-decoration:none;transition:all 0.3s;font-family:'Nunito',sans-serif;cursor:pointer;border:none;}
+.btn-contact:hover{transform:translateY(-3px);}
+.footer-copy{margin-top:2rem;font-size:0.76rem;color:rgba(255,255,255,0.3);}
+.footer-bands{display:flex;height:4px;margin-top:1.5rem;border-radius:4px;overflow:hidden;}
+.footer-band{flex:1;}
+.modal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.modal.active{display:flex;}
+.modal-box{background:#fff;border-radius:20px;width:100%;max-width:500px;box-shadow:0 30px 80px rgba(0,0,0,0.25);position:relative;overflow:hidden;max-height:90vh;overflow-y:auto;}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--rouge),var(--jaune),var(--vert));}
+.modal-box-lg{max-width:680px;}
+.modal-head{padding:2rem 2rem 1rem;text-align:center;}
+.modal-icon{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;}
+.modal-icon-rouge{background:linear-gradient(135deg,var(--rouge),#e74c3c);}
+.modal-icon-vert{background:linear-gradient(135deg,var(--vert),#27ae60);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;margin-bottom:0.4rem;}
+.modal-sub{color:var(--texte-muted);font-size:0.88rem;}
+.modal-body{padding:0.75rem 2rem 2rem;}
+.modal-close{position:absolute;top:0.9rem;right:0.9rem;background:transparent;border:1.5px solid rgba(0,0,0,0.12);color:var(--texte-muted);width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.2s;z-index:2;}
+.modal-close:hover{background:var(--rouge-light);color:var(--rouge);}
+.form-group{margin-bottom:1.1rem;}
+.form-label{display:block;font-size:0.78rem;font-weight:700;color:var(--texte-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.4rem;}
+.form-input,.form-select{width:100%;padding:0.75rem 1rem;border:1.5px solid rgba(0,0,0,0.1);border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.93rem;color:var(--texte);background:#fff;outline:none;transition:border-color 0.2s;}
+.form-input:focus,.form-select:focus{border-color:var(--vert);box-shadow:0 0 0 3px rgba(26,122,60,0.1);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-error{color:#c0392b;font-size:0.83rem;display:none;padding:0.5rem 0;}
+.form-error.show{display:block;}
+.checkbox-group{display:flex;flex-direction:column;gap:0.45rem;}
+.checkbox-item{display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;cursor:pointer;}
+.checkbox-item input{width:16px;height:16px;accent-color:var(--vert);}
+.btn-submit{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--rouge),#e74c3c);border:none;border-radius:12px;color:#fff;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.3s;margin-top:0.5rem;}
+.btn-submit:hover{box-shadow:0 8px 25px rgba(192,57,43,0.4);transform:translateY(-2px);}
+.btn-vert{background:linear-gradient(135deg,var(--vert),#27ae60);}
+.btn-vert:hover{box-shadow:0 8px 25px rgba(26,122,60,0.4);}
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:999999;background:var(--vert);color:#fff;padding:0.9rem 1.5rem;border-radius:12px;font-size:0.9rem;font-weight:600;transform:translateX(200%);transition:transform 0.4s;box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.toast.show{transform:translateX(0);}
+.membre-header{background:linear-gradient(135deg,var(--vert),#145a30);padding:3rem 2rem;text-align:center;}
+.membre-header h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:0.5rem;}
+.membre-header p{color:rgba(255,255,255,0.75);font-size:0.95rem;}
+.membre-content{max-width:880px;margin:0 auto;padding:2rem;}
+.tabs{display:flex;gap:0.5rem;margin-bottom:2rem;border-bottom:2px solid rgba(0,0,0,0.08);}
+.tab-btn{padding:0.7rem 1.4rem;background:transparent;border:none;font-family:'Nunito',sans-serif;font-size:0.88rem;font-weight:700;color:var(--texte-muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.tab-btn.active{color:var(--vert);border-bottom-color:var(--vert);}
+.tab-pane{display:none;}.tab-pane.active{display:block;}
+.form-card{background:#fff;border-radius:20px;padding:2rem;box-shadow:var(--ombre);margin-bottom:1.5rem;}
+.form-card-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:var(--vert);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:0.75rem;}
+.photo-upload-zone{width:120px;height:120px;border-radius:50%;border:3px dashed rgba(26,122,60,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s;background:var(--vert-light);overflow:hidden;position:relative;margin:0 auto 1rem;}
+.photo-upload-zone:hover{border-color:var(--vert);}
+.photo-upload-zone img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+#carte-wrapper{display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:1rem 0 2rem;}
+.carte-flip-label{font-size:0.68rem;font-weight:800;color:var(--texte-muted);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:0.3rem;}
+.carte-ojjc{width:380px;border-radius:20px;font-family:'Nunito',sans-serif;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,0.22),0 8px 20px rgba(26,122,60,0.12);position:relative;}
+.carte-recto{background:#0f1923;min-height:225px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.carte-recto::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(26,122,60,0.3),transparent 70%);top:-80px;right:-70px;pointer-events:none;}
+.carte-recto-stripe{height:4px;background:linear-gradient(90deg,#1A7A3C 0%,#F4C30A 50%,#C0392B 100%);flex-shrink:0;}
+.carte-recto-top{padding:0.9rem 1.2rem 0.4rem;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.carte-logo-cross{display:flex;align-items:center;gap:0.5rem;}
+.carte-logo-icon{width:35px;height:35px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.carte-logo-icon img{width:100%;height:100%;object-fit:cover;}
+.carte-logo-cross span{font-family:'Nunito',sans-serif;font-size:0.5rem;font-weight:900;color:rgba(255,255,255,0.8);line-height:1.3;text-transform:uppercase;letter-spacing:0.5px;max-width:180px;}
+.carte-recto-body{padding:0.5rem 1.2rem 0.6rem;display:flex;gap:0.9rem;align-items:center;position:relative;z-index:1;flex:1;}
+.carte-recto-photo{width:75px;height:75px;border-radius:12px;border:2px solid rgba(244,195,10,0.55);overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);font-size:2rem;flex-shrink:0;box-shadow:0 5px 16px rgba(0,0,0,0.35);}
+.carte-recto-photo img{width:100%;height:100%;object-fit:cover;}
+.carte-recto-info{flex:1;min-width:0;}
+.carte-recto-nom{font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:900;color:#fff;margin-bottom:0.05rem;letter-spacing:0.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.carte-recto-label{font-size:0.5rem;color:#F4C30A;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.1rem;}
+.carte-recto-role{font-size:0.55rem;color:#F4C30A;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.2rem;}
+.carte-recto-line{display:flex;align-items:center;gap:0.35rem;margin-bottom:0.1rem;}
+.carte-recto-icon{font-size:0.55rem;color:rgba(255,255,255,0.3);width:12px;text-align:center;flex-shrink:0;}
+.carte-recto-line-text{font-size:0.55rem;color:rgba(255,255,255,0.6);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.carte-recto-bottom{background:rgba(255,255,255,0.05);border-top:1px solid rgba(255,255,255,0.07);padding:0.45rem 1.2rem;display:flex;justify-content:center;align-items:center;position:relative;z-index:1;}
+.carte-recto-statut{font-size:0.55rem;font-weight:900;color:#27ae60;letter-spacing:2px;text-transform:uppercase;background:rgba(26,122,60,0.2);padding:0.18rem 0.55rem;border-radius:20px;border:1px solid rgba(26,122,60,0.35);}
+.carte-verso{background:#f8f9fa;min-height:160px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.carte-verso::before{content:'OJJC';position:absolute;font-family:'Nunito',sans-serif;font-size:5rem;font-weight:900;color:rgba(26,122,60,0.05);right:-5px;bottom:-10px;letter-spacing:-2px;pointer-events:none;}
+.carte-verso-stripe{height:4px;background:linear-gradient(90deg,#C0392B 0%,#F4C30A 50%,#1A7A3C 100%);flex-shrink:0;}
+.carte-verso-top{padding:0.6rem 1.2rem 0.3rem;display:flex;align-items:center;justify-content:center;}
+.carte-verso-org{flex:1;text-align:center;}
+.carte-verso-services-title{font-family:'Nunito',sans-serif;font-size:0.65rem;font-weight:900;color:#0f1923;line-height:1.2;text-transform:uppercase;}
+.carte-verso-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,0.07),transparent);margin:0 1rem;}
+.carte-verso-body{padding:0.5rem 1rem;flex:1;display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;}
+.carte-verso-item{display:inline-block;background:var(--vert-light);color:var(--vert);font-size:0.6rem;font-weight:800;padding:0.15rem 0.5rem;border-radius:15px;}
+.carte-verso-bottom{background:linear-gradient(135deg,#0f1923,#1c2b3a);padding:0.35rem 1rem;display:flex;justify-content:center;align-items:center;}
+.carte-verso-bottom-text{font-size:0.45rem;color:rgba(255,255,255,0.6);letter-spacing:0.5px;text-transform:uppercase;font-weight:700;text-align:center;}
+.admin-header-bar{background:linear-gradient(135deg,var(--vert),#145a30);padding:2.5rem 2rem;}
+.admin-header-bar h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;color:#fff;}
+.admin-header-bar p{color:rgba(255,255,255,0.7);font-size:0.9rem;margin-top:0.3rem;}
+.admin-content{max-width:1280px;margin:0 auto;padding:2rem;}
+.admin-stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem;}
+.admin-stat-card{background:#fff;border-radius:14px;padding:1.25rem;box-shadow:0 4px 20px rgba(0,0,0,0.06);text-align:center;border-top:3px solid var(--rouge);}
+.admin-stat-card.vert{border-top-color:var(--vert);}
+.admin-stat-card.jaune{border-top-color:var(--jaune);}
+.admin-stat-card.bleu{border-top-color:#2980b9;}
+.admin-stat-card.gris{border-top-color:#7f8c8d;}
+.admin-stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;}
+.admin-stat-lbl{font-size:0.73rem;color:var(--texte-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:0.2rem;}
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.admin-tab-btn{padding:0.6rem 1.4rem;background:#fff;border:2px solid rgba(0,0,0,0.1);border-radius:50px;font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;color:var(--texte-muted);cursor:pointer;transition:all 0.2s;}
+.admin-tab-btn.active{background:var(--vert);color:#fff;border-color:var(--vert);}
+.admin-tab-btn.corbeille-btn{border-color:rgba(192,57,43,0.3);color:var(--rouge);}
+.admin-tab-btn.corbeille-btn.active{background:var(--rouge);color:#fff;border-color:var(--rouge);}
+.admin-section{display:none;}.admin-section.active{display:block;}
+.entite-tabs{display:flex;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.entite-tab{padding:0.45rem 1.1rem;background:#fff;border:1.5px solid rgba(0,0,0,0.1);border-radius:50px;font-size:0.79rem;font-weight:700;color:var(--texte-muted);cursor:pointer;transition:all 0.2s;}
+.entite-tab.active{background:var(--vert);color:#fff;border-color:var(--vert);}
+.admin-table-wrap{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+.admin-table-head{padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.07);flex-wrap:wrap;gap:0.75rem;}
+.admin-table-head h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.admin-table-actions{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;}
+.admin-search{padding:0.48rem 1rem;border:1.5px solid rgba(0,0,0,0.1);border-radius:50px;font-family:'Nunito',sans-serif;font-size:0.83rem;outline:none;width:190px;}
+.admin-search:focus{border-color:var(--vert);}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:rgba(0,0,0,0.03);}
+th{padding:0.7rem 0.9rem;text-align:left;font-size:0.7rem;font-weight:700;color:var(--texte-muted);letter-spacing:1.5px;text-transform:uppercase;}
+td{padding:0.7rem 0.9rem;font-size:0.83rem;border-top:1px solid rgba(0,0,0,0.05);}
+tr:hover td{background:rgba(26,122,60,0.03);}
+.badge{display:inline-block;padding:0.18rem 0.65rem;border-radius:20px;font-size:0.68rem;font-weight:700;}
+.badge-actif{background:rgba(26,122,60,0.12);color:var(--vert);}
+.badge-resp{background:rgba(244,195,10,0.2);color:#856500;}
+.btn-tbl{padding:0.28rem 0.65rem;border:none;border-radius:7px;font-size:0.73rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-tbl-edit{background:rgba(26,122,60,0.12);color:var(--vert);}
+.btn-tbl-edit:hover{background:var(--vert);color:#fff;}
+.btn-tbl-del{background:rgba(192,57,43,0.1);color:var(--rouge);}
+.btn-tbl-del:hover{background:var(--rouge);color:#fff;}
+.btn-tbl-restore{background:rgba(26,122,60,0.12);color:var(--vert);}
+.btn-tbl-restore:hover{background:var(--vert);color:#fff;}
+.btn-tbl-purge{background:rgba(192,57,43,0.1);color:var(--rouge);}
+.btn-tbl-purge:hover{background:var(--rouge);color:#fff;}
+.btn-export{padding:0.45rem 1rem;background:linear-gradient(135deg,#2980b9,#1a5276);color:#fff;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-size:0.79rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-export:hover{transform:translateY(-1px);}
+.btn-danger{padding:0.45rem 1rem;background:linear-gradient(135deg,var(--rouge),#a93226);color:#fff;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-size:0.79rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-danger:hover{transform:translateY(-1px);opacity:0.9;}
+.act-admin-card{background:#fff;border-radius:14px;padding:1.2rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);margin-bottom:1rem;display:flex;gap:1rem;align-items:flex-start;border-left:4px solid var(--vert);}
+.act-admin-thumb{width:80px;height:68px;border-radius:8px;flex-shrink:0;background:var(--vert-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden;}
+.act-admin-thumb img,.act-admin-thumb video{width:100%;height:100%;object-fit:cover;}
+.act-admin-info{flex:1;min-width:0;}
+.act-admin-titre{font-family:'Playfair Display',serif;font-weight:700;font-size:0.95rem;margin-bottom:0.22rem;}
+.act-admin-date{font-size:0.73rem;color:var(--vert);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.28rem;}
+.act-admin-desc{font-size:0.8rem;color:var(--texte-muted);}
+.pres-admin-card{background:#fff;border-radius:14px;padding:1.2rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);margin-bottom:1rem;display:flex;gap:1rem;align-items:center;border-left:4px solid var(--jaune);}
+.bureau-admin-card{background:#fff;border-radius:14px;padding:1.2rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);margin-bottom:1rem;display:flex;gap:1rem;align-items:center;border-left:4px solid var(--rouge);}
+.bureau-photo{width:60px;height:60px;border-radius:12px;background:var(--vert-light);display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;flex-shrink:0;}
+.bureau-photo img{width:100%;height:100%;object-fit:cover;}
+.mandat-group{margin-bottom:2rem;}
+.mandat-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--vert);border-left:4px solid var(--rouge);padding-left:0.75rem;margin-bottom:1rem;}
+.media-upload-zone{border:2px dashed rgba(26,122,60,0.3);border-radius:12px;padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.25s;background:var(--vert-light);}
+.media-upload-zone:hover{border-color:var(--vert);}
+.media-preview-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;}
+.media-preview-item{position:relative;width:68px;height:58px;border-radius:8px;overflow:hidden;background:#ddd;}
+.media-preview-item img,.media-preview-item video{width:100%;height:100%;object-fit:cover;}
+.media-preview-remove{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:rgba(192,57,43,0.9);color:#fff;border:none;cursor:pointer;font-size:0.58rem;display:flex;align-items:center;justify-content:center;}
+.auth-riddle{background:var(--jaune-light);border:1px solid rgba(244,195,10,0.3);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;}
+.auth-riddle p{font-size:0.9rem;font-style:italic;color:#5a4200;font-weight:600;}
+.db-banner{background:linear-gradient(135deg,#1a5276,#2980b9);color:#fff;padding:0.5rem 1rem;font-size:0.75rem;text-align:center;letter-spacing:0.5px;}
+.corbeille-banner{background:linear-gradient(135deg,rgba(192,57,43,0.08),rgba(192,57,43,0.04));border:1.5px solid rgba(192,57,43,0.2);border-radius:14px;padding:1.1rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.corbeille-banner-icon{font-size:2rem;flex-shrink:0;}
+.corbeille-banner-text{flex:1;}
+.corbeille-banner-title{font-family:'Playfair Display',serif;font-weight:700;font-size:0.95rem;color:var(--rouge);margin-bottom:0.2rem;}
+.corbeille-banner-sub{font-size:0.8rem;color:var(--texte-muted);}
+.corbeille-row td{background:rgba(192,57,43,0.02);}
+.corbeille-row:hover td{background:rgba(192,57,43,0.05)!important;}
+.badge-supprime{background:rgba(192,57,43,0.12);color:var(--rouge);}
+.date-suppression{font-size:0.72rem;color:var(--rouge);font-weight:700;}
+.corbeille-empty{text-align:center;padding:3rem 2rem;color:var(--texte-muted);}
+.corbeille-empty-icon{font-size:3.5rem;margin-bottom:1rem;opacity:0.4;}
+.corbeille-empty-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;}
+.pw-blur{font-family:monospace;font-size:0.82rem;background:#f4f4f4;padding:0.15rem 0.5rem;border-radius:5px;color:#333;filter:blur(5px);cursor:pointer;transition:filter 0.25s;user-select:none;display:inline-block;}
+.pw-blur:hover,.pw-blur.revealed{filter:none;}
+.cantique-card{background:#fff;border-radius:12px;padding:1rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;box-shadow:var(--ombre);}
+.cantique-icon{font-size:2rem;background:var(--vert-light);width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.cantique-info{flex:1;}
+.cantique-title{font-weight:800;margin-bottom:0.2rem;}
+.cantique-download{background:var(--vert);color:#fff;border:none;border-radius:8px;padding:0.5rem 1rem;cursor:pointer;font-weight:700;}
+.bible-container{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
+.bible-version-btn{padding:0.5rem 1rem;border-radius:50px;background:#fff;border:1px solid var(--vert);color:var(--vert);font-weight:700;cursor:pointer;}
+.bible-version-btn.active{background:var(--vert);color:#fff;}
+.bible-content{background:#fff;padding:1.5rem;border-radius:16px;box-shadow:var(--ombre);max-height:600px;overflow-y:auto;}
+.bible-book{font-weight:800;margin-bottom:0.5rem;cursor:pointer;color:var(--vert);background:#f8f9fa;padding:0.5rem;border-radius:8px;transition:all 0.2s;}
+.bible-book:hover{background:var(--vert-light);}
+.bible-chapter{font-weight:700;margin:0.3rem;cursor:pointer;display:inline-block;background:var(--vert-light);padding:0.3rem 0.7rem;border-radius:50px;font-size:0.9rem;}
+.bible-chapter:hover{background:var(--vert);color:#fff;}
+.bible-verse{font-size:0.9rem;margin-bottom:0.5rem;border-bottom:1px solid #eee;padding:0.3rem;}
+.comment-card{background:#fff;padding:1rem;border-radius:12px;margin-bottom:1rem;box-shadow:var(--ombre);}
+.comment-name{font-weight:800;color:var(--vert);margin-bottom:0.3rem;}
+.comment-text{font-size:0.9rem;color:var(--texte-muted);}
+.comment-date{font-size:0.7rem;color:var(--texte-muted);margin-top:0.3rem;text-align:right;}
+.search-bible{margin-bottom:1rem;display:flex;gap:0.5rem;}
+.search-bible input{flex:1;}
+.logo-import-area{background:var(--vert-light);padding:1rem;border-radius:12px;margin-bottom:1.5rem;}
+.logo-preview{display:flex;align-items:center;gap:1rem;margin-top:0.5rem;}
+.logo-preview img{height:50px;border-radius:8px;border:1px solid var(--vert);}
+.bible-loading{text-align:center;padding:2rem;color:var(--texte-muted);}
+.bible-error{text-align:center;padding:2rem;color:var(--rouge);}
+@media(max-width:768px){nav{padding:0.85rem 1.1rem;}.hero-content{grid-template-columns:1fr;}.hero-mockup{display:none;}.form-row{grid-template-columns:1fr;}.admin-search{width:140px;}td,th{padding:0.55rem 0.55rem;}}
+</style>
+</head>
+<body>
+
+<div class="db-banner">🔒 Données sauvegardées dans une base de données sécurisée — partagées sur tous les appareils</div>
+
+<nav>
+  <div class="nav-brand" id="nav-brand-container">
+    <img id="nav-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A7A3C'/%3E%3Ctext x='50' y='50' font-size='14' text-anchor='middle' fill='white' dy='.3em'%3EOJJC%3C/text%3E%3C/svg%3E" alt="Logo OJJC">
+    <div class="nav-brand-text">
+      <div class="nav-brand-eglise">Église Méthodiste de Côte d'Ivoire</div>
+      <div class="nav-brand-name">ORGANISATION DE LA JEUNESSE<br>DU JUBILÉ DE COCODY</div>
+      <div class="nav-brand-sub">Jeunesse dynamique pour le réveil spirituel</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn nav-btn-ghost" onclick="showPage('page-main')">Accueil</button>
+    <button class="nav-btn nav-btn-ghost" onclick="showPage('page-bible')">📖 Bible en ligne</button>
+    <button class="nav-btn nav-btn-primary" onclick="openModal('modal-login')">Mon Espace</button>
+    <button class="nav-btn nav-btn-admin" onclick="openAdminAuth()">Admin</button>
+  </div>
+</nav>
+
+<div id="page-main" class="page active">
+  <section class="hero">
+    <div class="hero-dec hero-dec-1"></div>
+    <div class="hero-dec hero-dec-2"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">✦ Actes 16:31 ✦</div>
+        <div class="verset">« Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille. »</div>
+        <div class="hero-welcome">🙏 Bienvenue chez nous OJJC !</div>
+        <h1><span class="word-vert">Organisation</span> de la <span class="word-rouge">Jeunesse</span><br>du Jubilé de Cocody</h1>
+        <p class="hero-sub">Né en 1975, l'Organisation de la jeunesse du jubilé de cocody (OJJC) se veut être un cadre rigoureux de formation spirituelle, mais aussi d'apprentissage, d'éducation et d'échange d'expérience. Recherchant en toute chose ce qui est bon, agréable et parfait aux yeux du SEIGNEUR. Nos principales activités s'articulent autour de la lecture et la méditation de la parole de DIEU, des enseignements et exhortations, des moments de prières, des moments de louange et adoration, des séances de répétition chorale, des évangélisations portes à porte et plein air, des champs de mission, des croisades d'évangélisation mais aussi des actions sociales (internes), des formations d'instrumentistes et techniciens sono, des activités culturelles, sportives et autres…</p>
+        <p style="font-size:0.93rem;color:var(--vert);font-weight:700;margin-bottom:0.25rem;">👇 Je fais mon inscription pour avoir ma carte virtuelle</p>
+        <p style="font-size:0.83rem;color:var(--texte-muted);">Rejoins les membres OJJC et obtiens ta carte de membre officielle téléchargeable en PDF.</p>
+        <div class="hero-cta">
+          <button class="btn-hero btn-hero-main" onclick="openModal('modal-register')">✍️ S'inscrire maintenant</button>
+          <button class="btn-hero btn-hero-sec" onclick="openModal('modal-login')">🔐 Me connecter</button>
+        </div>
+      </div>
+      <div class="hero-mockup" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+        <div style="font-size:0.76rem;color:var(--texte-muted);letter-spacing:2px;text-transform:uppercase;">Spécimen — Carte de membre</div>
+        <div class="mockup-card-preview">
+          <div class="mockup-wm">OJJC</div>
+          <div class="mockup-avatar">👤</div>
+          <div class="mockup-name">TON NOM ICI</div>
+          <div class="mockup-role">MEMBRE ACTIF OJJC</div>
+          <div style="font-size:0.63rem;color:var(--texte-muted);margin-bottom:0.5rem;">Famille Joie · Classe Béthanie</div>
+          <div class="mockup-bands">
+            <div class="mockup-band" style="background:var(--rouge);"></div>
+            <div class="mockup-band" style="background:var(--jaune);"></div>
+            <div class="mockup-band" style="background:var(--vert);"></div>
+          </div>
+        </div>
+        <div style="font-size:0.73rem;color:var(--texte-muted);text-align:center;">✦ Un jeune OJJC avec sa carte en main<br>— c'est toi demain ! ✦</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num" id="hero-stat-membres">…</div><div class="stat-lbl">Membres inscrits</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-lbl">Familles OJJC</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Entités OJJC</div></div>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Notre Organisation</div>
+        <h2 class="section-title">Qui sommes-nous ?</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem;max-width:860px;margin:0 auto;">
+        <div style="background:var(--rouge-light);border-radius:16px;padding:1.5rem;border-left:4px solid var(--rouge);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">✝️</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:0.4rem;">Foi & Engagement</div>
+          <div style="font-size:0.83rem;color:var(--texte-muted);">Nous grandissons ensemble dans la foi méthodiste.</div>
+        </div>
+        <div style="background:var(--vert-light);border-radius:16px;padding:1.5rem;border-left:4px solid var(--vert);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🤝</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:0.4rem;">Fraternité</div>
+          <div style="font-size:0.83rem;color:var(--texte-muted);">5 familles, une seule âme — OJJC pour Jésus-Christ.</div>
+        </div>
+        <div style="background:var(--jaune-light);border-radius:16px;padding:1.5rem;border-left:4px solid var(--jaune);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🎵</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:0.4rem;">Louange</div>
+          <div style="font-size:0.83rem;color:var(--texte-muted);">Chorale, chantres — la musique à la gloire de Dieu.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg);">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Nos Activités</div>
+        <h2 class="section-title">Ce que nous avons vécu</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div class="activites-grid" id="activites-pub"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Nos Cantiques</div>
+        <h2 class="section-title">Louange et Adoration</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div id="cantiques-public-list"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Notre Histoire</div>
+        <h2 class="section-title">Nos Présidents</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div class="presidents-grid" id="presidents-pub"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg);">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Notre Équipe</div>
+        <h2 class="section-title">Membres du Bureau</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div id="bureau-public-list"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Partage</div>
+        <h2 class="section-title">Laissez un commentaire</h2>
+        <div class="bar-deco"></div>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-group"><input class="form-input" type="text" id="comment-name" placeholder="Votre nom"></div>
+          </div>
+          <div class="form-group"><textarea class="form-input" id="comment-text" rows="3" placeholder="Votre commentaire..."></textarea></div>
+          <button class="btn-submit btn-vert" onclick="addComment()">💬 Publier le commentaire</button>
+        </div>
+        <div id="comments-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><img id="footer-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A7A3C'/%3E%3Ctext x='50' y='50' font-size='14' text-anchor='middle' fill='white' dy='.3em'%3EOJJC%3C/text%3E%3C/svg%3E" alt="OJJC"></div>
+      <div class="footer-title">Nous contacter</div>
+      <p class="footer-sub">Pour toute information, question ou collaboration.</p>
+      <a class="btn-contact" href="tel:+2250556260742">📞 Appeler le 05 56 26 07 42</a>
+      <div class="footer-copy">© 2025 OJJC — Organisation de la Jeunesse du Jubilé de Cocody · Église Méthodiste de Côte d'Ivoire<br>Développé par Merica ACKOUN</div>
+      <div class="footer-bands">
+        <div class="footer-band" style="background:var(--rouge);"></div>
+        <div class="footer-band" style="background:var(--jaune);"></div>
+        <div class="footer-band" style="background:var(--vert);"></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div id="page-membre" class="page">
+  <div class="membre-header">
+    <h2>🙋 Mon Espace Membre OJJC</h2>
+    <p id="membre-welcome-msg">Connecté en tant que membre</p>
+  </div>
+  <div class="membre-content">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchMemberTab('tab-fiche',this)">📋 Ma Fiche</button>
+      <button class="tab-btn" onclick="switchMemberTab('tab-carte',this)">🪪 Ma Carte</button>
+    </div>
+    <div id="tab-fiche" class="tab-pane active">
+      <div class="form-card">
+        <div class="form-card-title">📸 Photo de profil</div>
+        <div style="text-align:center;">
+          <div class="photo-upload-zone" onclick="document.getElementById('photo-file').click()" id="photo-zone">
+            <div id="upload-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:0.3rem;color:var(--vert);">
+              <span style="font-size:2rem;">📷</span>
+              <span style="font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Ajouter<br>une photo</span>
+            </div>
+          </div>
+          <input type="file" id="photo-file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+          <p style="font-size:0.73rem;color:var(--texte-muted);">Image acceptée (jpg, png…)</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title">👤 Informations Personnelles</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nom et Prénoms *</label><input class="form-input" type="text" id="f-nom" placeholder="Ex: KOUAMÉ Jean-Marie"></div>
+          <div class="form-group"><label class="form-label">Contact WhatsApp *</label><input class="form-input" type="tel" id="f-contact" placeholder="+225 07 XX XX XX XX"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Jour d'Anniversaire</label><input class="form-input" type="date" id="f-anniversaire"></div>
+          <div class="form-group"><label class="form-label">Lieu de Résidence</label><input class="form-input" type="text" id="f-residence" placeholder="Ex: Cocody Angré"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Situation Professionnelle</label><input class="form-input" type="text" id="f-profession" placeholder="Ex: Étudiant en Licence 2 Économie"></div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title">⛪ Informations OJJC</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Famille OJJC *</label>
+            <select class="form-select" id="f-famille">
+              <option value="">— Choisir —</option>
+              <option>FAMILLE PAIX</option><option>FAMILLE JOIE</option><option>FAMILLE FIDÉLITÉ</option><option>FAMILLE BONTÉ</option><option>FAMILLE DOUCEUR</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Statut OJJC *</label>
+            <select class="form-select" id="f-statut">
+              <option value="">— Choisir —</option>
+              <option>MEMBRE ACTIF</option><option>RESPONSABLE</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Classe Méthodiste</label>
+            <select class="form-select" id="f-classe">
+              <option value="">— Choisir —</option>
+              <option>BÉTHANIE</option><option>BÉRAKÁ</option><option>BÉTHESDA</option><option>ISRAËL</option><option>NOUVELLE JÉRUSALEM</option><option>CANAAN</option><option>CITÉ DE GRÂCE</option><option>SION</option><option>SILOÉ</option><option>BÉTHEL</option><option>SHÉKINÂ</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Année d'intégration OJJC</label><input class="form-input" type="number" id="f-annee" placeholder="Ex: 2021" min="1980" max="2030"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Entité OJJC <span style="color:var(--texte-muted);font-size:0.73rem;">(2 choix max)</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" name="entite" value="CELLULE MAHANAÏM" onchange="limitCheckbox(this,2)"> CELLULE MAHANAÏM</label>
+            <label class="checkbox-item"><input type="checkbox" name="entite" value="CHORALE MAHANAÏM" onchange="limitCheckbox(this,2)"> CHORALE MAHANAÏM</label>
+            <label class="checkbox-item"><input type="checkbox" name="entite" value="COMITÉ CHANTRE MAHANAÏM" onchange="limitCheckbox(this,2)"> COMITÉ CHANTRE MAHANAÏM</label>
+          </div>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="saveFiche()">💾 Enregistrer ma fiche</button>
+    </div>
+    <div id="tab-carte" class="tab-pane">
+      <div style="text-align:center;margin-bottom:1rem;"><p style="font-size:0.88rem;color:var(--texte-muted);">Voici ta carte de membre OJJC. Remplis ta fiche pour la compléter.</p></div>
+      <div id="carte-wrapper">
+        <div class="carte-flip-label">↑ RECTO (avant)</div>
+        <div class="carte-ojjc" id="la-carte">
+          <div class="carte-recto">
+            <div class="carte-recto-stripe"></div>
+            <div class="carte-recto-top">
+              <div class="carte-logo-cross">
+                <div class="carte-logo-icon"><img id="carte-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A7A3C'/%3E%3Ctext x='50' y='50' font-size='14' text-anchor='middle' fill='white' dy='.3em'%3EOJJC%3C/text%3E%3C/svg%3E" alt="Logo"></div>
+                <span>JEUNESSE METHODISTE</span>
+              </div>
+            </div>
+            <div class="carte-recto-body">
+              <div class="carte-recto-photo" id="carte-photo-el">👤</div>
+              <div class="carte-recto-info">
+                <div class="carte-recto-nom" id="c-nom">NOM ET PRÉNOMS</div>
+                <div class="carte-recto-label">Carte de membre</div>
+                <div class="carte-recto-role" id="c-famille">FAMILLE OJJC</div>
+                <div class="carte-recto-line"><div class="carte-recto-icon">📞</div><div class="carte-recto-line-text" id="c-contact">—</div></div>
+                <div class="carte-recto-line"><div class="carte-recto-icon">📍</div><div class="carte-recto-line-text" id="c-residence">—</div></div>
+                <div class="carte-recto-line"><div class="carte-recto-icon">💼</div><div class="carte-recto-line-text" id="c-profession">—</div></div>
+                <div class="carte-recto-line"><div class="carte-recto-icon">✦</div><div class="carte-recto-line-text" id="c-entite">—</div></div>
+              </div>
+            </div>
+            <div class="carte-recto-bottom">
+              <div class="carte-recto-statut" id="c-statut">STATUT</div>
+            </div>
+          </div>
+        </div>
+        <div class="carte-flip-label" style="margin-top:0.5rem;">↓ VERSO (arrière)</div>
+        <div class="carte-ojjc" id="la-carte-verso">
+          <div class="carte-verso">
+            <div class="carte-verso-stripe"></div>
+            <div class="carte-verso-top">
+              <div class="carte-verso-org">
+                <div class="carte-verso-services-title">CARTE DE MEMBRE JEUNESSE METHODISTE DU JUBILE DE COCODY</div>
+              </div>
+            </div>
+            <div class="carte-verso-divider"></div>
+            <div class="carte-verso-body" id="verso-entites-list"></div>
+            <div class="carte-verso-bottom">
+              <div class="carte-verso-bottom-text">Église Méthodiste de Côte d'Ivoire · Jubilé de Cocody</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1.25rem;">
+        <button class="btn-submit" style="max-width:380px;margin:0 auto;display:block;" onclick="downloadCarte()">⬇️ Télécharger ma carte OJJC — Recto + Verso (PDF)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-admin" class="page">
+  <div class="admin-header-bar">
+    <h2>🛠 Tableau de Bord — Administration OJJC</h2>
+    <p>Gestion des membres, activités, cantiques, présidents et bureau</p>
+  </div>
+  <div class="admin-content">
+    <div class="admin-stat-bar">
+      <div class="admin-stat-card"><div class="admin-stat-num" id="a-total">…</div><div class="admin-stat-lbl">Total membres</div></div>
+      <div class="admin-stat-card vert"><div class="admin-stat-num" id="a-actif">…</div><div class="admin-stat-lbl">Membres actifs</div></div>
+      <div class="admin-stat-card jaune"><div class="admin-stat-num" id="a-resp">…</div><div class="admin-stat-lbl">Responsables</div></div>
+      <div class="admin-stat-card bleu"><div class="admin-stat-num" id="a-nb-act">…</div><div class="admin-stat-lbl">Activités</div></div>
+      <div class="admin-stat-card gris"><div class="admin-stat-num" id="a-supprimes">…</div><div class="admin-stat-lbl">Anciens membres</div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" onclick="switchAdminTab('as-membres',this)">👥 Membres</button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('as-activites',this)">📸 Activités</button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('as-cantiques',this)">🎵 Cantiques</button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('as-presidents',this)">👑 Présidents</button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('as-bureau',this)">🏛️ Bureau</button>
+      <button class="admin-tab-btn corbeille-btn" onclick="switchAdminTab('as-corbeille',this)">🗑️ Anciens Membres <span id="corbeille-count-badge" style="display:none;background:var(--rouge);color:#fff;border-radius:50px;padding:0.1rem 0.5rem;font-size:0.7rem;margin-left:0.3rem;"></span></button>
+      <button class="admin-tab-btn" style="border-color:rgba(80,0,80,0.3);color:#500050;" onclick="openInterditAuth()">🔐 Interdit</button>
+    </div>
+
+    <div id="as-membres" class="admin-section active">
+      <div class="entite-tabs">
+        <button class="entite-tab active" onclick="switchEntite('tous',this)">Tous les membres</button>
+        <button class="entite-tab" onclick="switchEntite('CELLULE MAHANAÏM',this)">⛺ Cellule Mahanaïm</button>
+        <button class="entite-tab" onclick="switchEntite('CHORALE MAHANAÏM',this)">🎵 Chorale Mahanaïm</button>
+        <button class="entite-tab" onclick="switchEntite('COMITÉ CHANTRE MAHANAÏM',this)">🎤 Comité Chantre</button>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-head">
+          <h3 id="admin-table-title">📋 Tous les membres</h3>
+          <div class="admin-table-actions">
+            <input class="admin-search" type="text" placeholder="🔍 Rechercher..." oninput="renderMembres(this.value)">
+            <button class="btn-export" onclick="exportCSV()">⬇️ Exporter tout (CSV)</button>
+            <button class="btn-export" style="background:linear-gradient(135deg,var(--vert),#145a30);" onclick="exportCSVEntite()">⬇️ Exporter entité (CSV)</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>Nom & Prénoms</th><th>Code adhérent</th><th>Contact</th><th>Famille</th><th>Classe</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="as-activites" class="admin-section">
+      <div class="form-card" style="margin-bottom:1.5rem;">
+        <div class="form-card-title">➕ Ajouter une activité</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Titre *</label><input class="form-input" type="text" id="act-titre" placeholder="Ex: Camp de jeunesse 2024"></div>
+          <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="act-date"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Description</label><input class="form-input" type="text" id="act-desc" placeholder="Brève description..."></div>
+        <div class="form-group">
+          <label class="form-label">Photos / Vidéos</label>
+          <div class="media-upload-zone" onclick="document.getElementById('act-media-file').click()">
+            <span style="font-size:2rem;">📁</span>
+            <p style="font-size:0.8rem;color:var(--texte-muted);margin-top:0.4rem;">Cliquer pour ajouter images ou vidéos</p>
+          </div>
+          <input type="file" id="act-media-file" accept="image/*,video/*" multiple style="display:none;" onchange="handleActMedia(event)">
+          <div class="media-preview-list" id="act-media-preview"></div>
+        </div>
+        <button class="btn-submit btn-vert" onclick="addActivite()">✅ Publier l'activité</button>
+      </div>
+      <div id="activites-admin-list"></div>
+    </div>
+
+    <div id="as-cantiques" class="admin-section">
+      <div class="form-card" style="margin-bottom:1.5rem;">
+        <div class="form-card-title">➕ Ajouter un cantique / fichier audio/vidéo/PDF</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Titre *</label><input class="form-input" type="text" id="cantique-titre" placeholder="Ex: À toi la gloire"></div>
+          <div class="form-group"><label class="form-label">Type</label>
+            <select class="form-select" id="cantique-type"><option>Audio</option><option>Vidéo</option><option>PDF</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fichier</label>
+          <input type="file" id="cantique-file" accept="audio/*,video/*,application/pdf">
+        </div>
+        <button class="btn-submit btn-vert" onclick="addCantique()">✅ Publier le cantique</button>
+      </div>
+      <div id="cantiques-admin-list"></div>
+    </div>
+
+    <div id="as-presidents" class="admin-section">
+      <div class="form-card" style="margin-bottom:1.5rem;">
+        <div class="form-card-title">➕ Ajouter un Président</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nom et Prénoms *</label><input class="form-input" type="text" id="pres-nom" placeholder="Ex: KOUAMÉ Jean"></div>
+          <div class="form-group"><label class="form-label">Période *</label><input class="form-input" type="text" id="pres-periode" placeholder="Ex: 2018 – 2020"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Note / Description</label><input class="form-input" type="text" id="pres-note" placeholder="Ex: Premier président de l'OJJC…"></div>
+        <div class="form-group">
+          <label class="form-label">Photo du président</label>
+          <div class="media-upload-zone" onclick="document.getElementById('pres-photo-file').click()">
+            <span style="font-size:2rem;">📷</span>
+            <p style="font-size:0.8rem;color:var(--texte-muted);margin-top:0.4rem;">Cliquer pour ajouter une photo</p>
+          </div>
+          <input type="file" id="pres-photo-file" accept="image/*" style="display:none;" onchange="handlePresPhoto(event)">
+          <div id="pres-photo-preview" class="media-preview-list"></div>
+        </div>
+        <button class="btn-submit btn-vert" onclick="addPresident()">✅ Ajouter ce président</button>
+      </div>
+      <div id="presidents-admin-list"></div>
+    </div>
+
+    <div id="as-bureau" class="admin-section">
+      <div class="form-card" style="margin-bottom:1.5rem;">
+        <div class="form-card-title">➕ Ajouter un membre du bureau</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nom et Prénoms *</label><input class="form-input" type="text" id="bureau-nom" placeholder="Ex: KOUAMÉ Jean"></div>
+          <div class="form-group"><label class="form-label">Mandat *</label><input class="form-input" type="text" id="bureau-mandat" placeholder="Ex: 2023 - 2025"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Responsabilité *</label><input class="form-input" type="text" id="bureau-resp" placeholder="Ex: Président, Secrétaire Général..."></div>
+        <div class="form-group">
+          <label class="form-label">Photo du membre</label>
+          <div class="media-upload-zone" onclick="document.getElementById('bureau-photo-file').click()">
+            <span style="font-size:2rem;">📷</span>
+            <p style="font-size:0.8rem;color:var(--texte-muted);margin-top:0.4rem;">Cliquer pour ajouter une photo</p>
+          </div>
+          <input type="file" id="bureau-photo-file" accept="image/*" style="display:none;" onchange="handleBureauPhoto(event)">
+          <div id="bureau-photo-preview" class="media-preview-list"></div>
+        </div>
+        <button class="btn-submit btn-vert" onclick="addBureauMembre()">✅ Ajouter ce membre</button>
+      </div>
+      <div id="bureau-admin-list"></div>
+    </div>
+
+    <div id="as-interdit" class="admin-section">
+      <div class="logo-import-area">
+        <div class="form-card-title">🖼️ Je prends mon logo</div>
+        <div class="media-upload-zone" onclick="document.getElementById('logo-file-input').click()">
+          <span style="font-size:2rem;">📁</span>
+          <p style="font-size:0.8rem;margin-top:0.4rem;">Cliquez pour importer le logo de l'organisation</p>
+        </div>
+        <input type="file" id="logo-file-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+        <div id="logo-preview-container" class="logo-preview" style="display:none;">
+          <span>Aperçu :</span>
+          <img id="logo-preview-img" src="" alt="Logo preview">
+          <button class="btn-tbl-edit" onclick="saveLogo()">💾 Enregistrer le logo</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-head">
+          <h3>🔐 Identifiants des membres</h3>
+          <div class="admin-table-actions">
+            <input class="admin-search" type="text" placeholder="🔍 Rechercher..." oninput="renderInterdit(this.value)">
+            <button class="btn-export" style="background:linear-gradient(135deg,#500050,#7f0000);" onclick="exportInterditCSV()">⬇️ Exporter (CSV)</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>Nom & Prénoms</th><th>Code adhérent</th><th>Nom utilisateur</th><th>Mot de passe</th><th>Famille</th></tr></thead>
+            <tbody id="interdit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="as-corbeille" class="admin-section">
+      <div class="corbeille-banner">
+        <div class="corbeille-banner-icon">🗃️</div>
+        <div class="corbeille-banner-text">
+          <div class="corbeille-banner-title">Archive des membres supprimés</div>
+          <div class="corbeille-banner-sub">Cette section conserve l'historique de tous les membres qui ont été retirés du fichier actif. Tu peux les restaurer ou les supprimer définitivement.</div>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-head">
+          <h3>🗑️ Anciens membres</h3>
+          <div class="admin-table-actions">
+            <input class="admin-search" type="text" placeholder="🔍 Rechercher..." oninput="renderCorbeille(this.value)" id="corbeille-search">
+            <button class="btn-export" onclick="exportCorbeilleCSV()">⬇️ Exporter (CSV)</button>
+            <button class="btn-danger" onclick="viderCorbeille()">🗑️ Vider la corbeille</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>Nom & Prénoms</th><th>Contact</th><th>Famille</th><th>Classe</th><th>Statut</th><th>Supprimé le</th><th>Actions</th></tr></thead>
+            <tbody id="corbeille-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <button class="btn-submit btn-vert" style="max-width:200px;" onclick="showPage('page-main')">← Retour au site</button>
+    </div>
+  </div>
+</div>
+
+<div id="page-bible" class="page">
+  <div class="membre-header" style="background:linear-gradient(135deg,#2980b9,#1a5276);">
+    <h2>📖 Bible en ligne</h2>
+    <p>Lisez la parole de Dieu dans différentes versions</p>
+  </div>
+  <div class="membre-content">
+    <div class="search-bible">
+      <input type="text" id="bible-search-input" class="form-input" placeholder="Rechercher un verset (ex: Jean 3:16)">
+      <button class="btn-submit btn-vert" style="width:auto;padding:0.75rem 1.5rem;" onclick="searchBibleVerse()">🔍 Chercher</button>
+    </div>
+    <div class="bible-container" id="bible-versions"></div>
+    <div class="bible-content" id="bible-content">
+      <p style="text-align:center;color:var(--texte-muted);">Sélectionnez une version et un livre pour commencer la lecture.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-register">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('modal-register')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-rouge">✝️</div><div class="modal-title">Créer mon compte OJJC</div><p class="modal-sub">Choisis ton identifiant et ton mot de passe</p></div><div class="modal-body"><div class="form-group"><label class="form-label">Nom d'utilisateur *</label><input class="form-input" type="text" id="reg-username" placeholder="Ex: kouame_jean"></div><div class="form-group"><label class="form-label">Mot de passe *</label><input class="form-input" type="password" id="reg-password" placeholder="••••••••"></div><div class="form-group"><label class="form-label">Confirmer le mot de passe *</label><input class="form-input" type="password" id="reg-password2" placeholder="••••••••"></div><div class="form-group"><label class="form-label">Question secrète : Quel est ton verset préféré ? *</label><input class="form-input" type="text" id="reg-secret" placeholder="Ex: Psaume 23:1"></div><div class="form-error" id="reg-error"></div><button class="btn-submit" onclick="registerUser()">✅ Créer mon compte</button><p style="text-align:center;margin-top:0.75rem;font-size:0.83rem;color:var(--texte-muted);">Déjà membre ? <a href="#" onclick="closeModal('modal-register');openModal('modal-login');return false;" style="color:var(--rouge);font-weight:700;">Se connecter</a></p></div></div>
+</div>
+<div class="modal" id="modal-login">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('modal-login')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-vert">🔐</div><div class="modal-title">Mon Espace Membre OJJC</div><p class="modal-sub">Connectez-vous avec votre identifiant ou code adhérent</p></div><div class="modal-body"><div class="form-group"><label class="form-label">Identifiant / Code adhérent</label><input class="form-input" type="text" id="login-username" placeholder="Ton identifiant ou code (ex: ojjc-0001)"></div><div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" id="login-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')loginUser()"></div><div class="form-error" id="login-error"></div><button class="btn-submit btn-vert" onclick="loginUser()">→ Accéder à mon espace</button><p style="text-align:center;margin-top:0.75rem;font-size:0.83rem;color:var(--texte-muted);"><a href="#" onclick="openForgotPassword(); return false;" style="color:var(--rouge);font-weight:700;">Mot de passe oublié ?</a></p><p style="text-align:center;margin-top:0.75rem;font-size:0.83rem;color:var(--texte-muted);">Pas encore inscrit ? <a href="#" onclick="closeModal('modal-login');openModal('modal-register');return false;" style="color:var(--rouge);font-weight:700;">Créer un compte</a></p></div></div>
+</div>
+<div class="modal" id="modal-forgot">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('modal-forgot')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-vert">🔑</div><div class="modal-title">Récupération du mot de passe</div><p class="modal-sub">Répondez à votre question secrète</p></div><div class="modal-body"><div class="form-group"><label class="form-label">Identifiant ou Code adhérent</label><input class="form-input" type="text" id="forgot-username" placeholder="Votre identifiant ou code"></div><div class="form-group"><label class="form-label">Question secrète : Quel est ton verset préféré ?</label><input class="form-input" type="text" id="forgot-answer" placeholder="Votre réponse"></div><div class="form-error" id="forgot-error"></div><div id="forgot-email-section" style="display:none;"><div class="form-group"><label class="form-label">Votre email</label><input class="form-input" type="email" id="forgot-email" placeholder="exemple@email.com"></div></div><button class="btn-submit btn-vert" id="forgot-btn" onclick="processForgot()">🔍 Vérifier</button><div id="forgot-result" style="margin-top:1rem;display:none;"><div style="background:var(--vert-light);border-radius:12px;padding:1rem;text-align:center;"><p id="forgot-password-display" style="font-family:monospace;margin-top:0.5rem;"></p></div></div></div></div>
+</div>
+<div class="modal" id="modal-admin-auth">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('modal-admin-auth')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-vert">🛡️</div><div class="modal-title">Accès Administrateur</div><p class="modal-sub">Réponds correctement pour accéder</p></div><div class="modal-body"><div class="auth-riddle"><p>❓ Quand je dis <strong>OJJC</strong>… tu dis ?</p></div><div class="form-group"><input class="form-input" type="text" id="admin-auth-input" placeholder="Ta réponse ici..." onkeydown="if(event.key==='Enter')checkAdminAuth()" style="text-transform:uppercase;"></div><div class="form-error" id="admin-auth-error"></div><button class="btn-submit btn-vert" onclick="checkAdminAuth()">✅ Valider</button></div></div>
+</div>
+<div class="modal" id="modal-interdit-auth">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('modal-interdit-auth')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-rouge">🔐</div><div class="modal-title">Accès Section Interdit</div><p class="modal-sub">Zone confidentielle - Authentification requise</p></div><div class="modal-body"><div class="auth-riddle"><p>❓ Quand je dis <strong>ojjc bénie</strong> tu dis ?</p></div><div class="form-group"><input class="form-input" type="text" id="interdit-auth-input" placeholder="Ta réponse ici..." onkeydown="if(event.key==='Enter')checkInterditAuth()" style="text-transform:uppercase;"></div><div class="form-error" id="interdit-auth-error"></div><button class="btn-submit btn-vert" onclick="checkInterditAuth()">✅ Valider</button></div></div>
+</div>
+<div class="modal" id="modal-edit-membre">
+  <div class="modal-box modal-box-lg"><button class="modal-close" onclick="closeModal('modal-edit-membre')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-vert">✏️</div><div class="modal-title">Modifier un membre</div></div><div class="modal-body"><input type="hidden" id="edit-username"><div class="form-row"><div class="form-group"><label class="form-label">Nom et Prénoms</label><input class="form-input" type="text" id="edit-nom"></div><div class="form-group"><label class="form-label">Contact</label><input class="form-input" type="text" id="edit-contact"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Famille OJJC</label><select class="form-select" id="edit-famille"><option value="">—</option><option>FAMILLE PAIX</option><option>FAMILLE JOIE</option><option>FAMILLE FIDÉLITÉ</option><option>FAMILLE BONTÉ</option><option>FAMILLE DOUCEUR</option></select></div><div class="form-group"><label class="form-label">Statut</label><select class="form-select" id="edit-statut"><option>MEMBRE ACTIF</option><option>RESPONSABLE</option></select></div></div><div class="form-row"><div class="form-group"><label class="form-label">Classe Méthodiste</label><select class="form-select" id="edit-classe"><option value="">—</option><option>BÉTHANIE</option><option>BÉRAKÁ</option><option>BÉTHESDA</option><option>ISRAËL</option><option>NOUVELLE JÉRUSALEM</option><option>CANAAN</option><option>CITÉ DE GRÂCE</option><option>SION</option><option>SILOÉ</option><option>BÉTHEL</option><option>SHÉKINÂ</option></select></div><div class="form-group"><label class="form-label">Année intégration</label><input class="form-input" type="number" id="edit-annee"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Résidence</label><input class="form-input" type="text" id="edit-residence"></div><div class="form-group"><label class="form-label">Profession</label><input class="form-input" type="text" id="edit-profession"></div></div><button class="btn-submit btn-vert" onclick="saveEditMembre()">💾 Enregistrer les modifications</button></div></div>
+</div>
+<div class="modal" id="modal-edit-bureau">
+  <div class="modal-box modal-box-lg"><button class="modal-close" onclick="closeModal('modal-edit-bureau')">✕</button><div class="modal-head"><div class="modal-icon modal-icon-vert">✏️</div><div class="modal-title">Modifier un membre du bureau</div></div><div class="modal-body"><input type="hidden" id="edit-bureau-id"><div class="form-row"><div class="form-group"><label class="form-label">Nom et Prénoms</label><input class="form-input" type="text" id="edit-bureau-nom"></div><div class="form-group"><label class="form-label">Mandat</label><input class="form-input" type="text" id="edit-bureau-mandat"></div></div><div class="form-group"><label class="form-label">Responsabilité</label><input class="form-input" type="text" id="edit-bureau-resp"></div><button class="btn-submit btn-vert" onclick="saveEditBureau()">💾 Enregistrer les modifications</button></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// BASE DE DONNÉES
+// ============================================================
+var currentUser = null;
+var currentPhoto = null;
+var actMediaData = [];
+var activeEntite = 'tous';
+var searchFilter = '';
+var interditAuthorized = false;
+var currentPresPhoto = null;
+var currentBureauPhoto = null;
+var forgotAttempts = {};
+var pendingLogoData = null;
+
+var DB = { users: {}, fiches: {}, activites: [], presidents: [], corbeille: [], bureau: [], cantiques: [], comments: [], siteLogo: null };
+var currentBibleVersion = 'LSG';
+var bibleBooks = ["Genèse","Exode","Lévitique","Nombres","Deutéronome","Josué","Juges","Ruth","1 Samuel","2 Samuel","1 Rois","2 Rois","1 Chroniques","2 Chroniques","Esdras","Néhémie","Esther","Job","Psaumes","Proverbes","Ecclésiaste","Cantique des Cantiques","Ésaïe","Jérémie","Lamentations","Ézéchiel","Daniel","Osée","Joël","Amos","Abdias","Jonas","Michée","Nahum","Habakuk","Sophonie","Aggée","Zacharie","Malachie","Matthieu","Marc","Luc","Jean","Actes","Romains","1 Corinthiens","2 Corinthiens","Galates","Éphésiens","Philippiens","Colossiens","1 Thessaloniciens","2 Thessaloniciens","1 Timothée","2 Timothée","Tite","Philémon","Hébreux","Jacques","1 Pierre","2 Pierre","1 Jean","2 Jean","3 Jean","Jude","Apocalypse"];
+
+function dbLoad(key) {
+  try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch(e) { return null; }
+}
+function dbSave(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) { console.error(e); } }
+
+function initDB() {
+  DB.users      = dbLoad('ojjc:users')      || {};
+  DB.fiches     = dbLoad('ojjc:fiches')     || {};
+  DB.activites  = dbLoad('ojjc:activites')  || [];
+  DB.presidents = dbLoad('ojjc:presidents') || [];
+  DB.corbeille  = dbLoad('ojjc:corbeille')  || [];
+  DB.bureau     = dbLoad('ojjc:bureau')     || [];
+  DB.cantiques  = dbLoad('ojjc:cantiques')  || [];
+  DB.comments   = dbLoad('ojjc:comments')   || [];
+  DB.siteLogo   = dbLoad('ojjc:siteLogo')   || null;
+  
+  for(var u in DB.users) {
+    if(DB.users[u] && !DB.users[u].memberCode) {
+      var nextId = Object.keys(DB.users).length;
+      DB.users[u].memberCode = 'ojjc-' + String(nextId).padStart(4, '0');
+      if(DB.fiches[u]) DB.fiches[u].memberCode = DB.users[u].memberCode;
+    }
+  }
+  saveUsers(); saveFiches();
+  
+  applyLogoToAllSites();
+  updateHeroStat();
+  renderPublicActivites();
+  renderPublicPresidents();
+  renderPublicBureau();
+  renderPublicCantiques();
+  renderComments();
+  updateCorbeilleCountBadge();
+  showToast('✅ Site chargé !');
+}
+
+function saveUsers()     { dbSave('ojjc:users',      DB.users); }
+function saveFiches()    { dbSave('ojjc:fiches',     DB.fiches); }
+function saveActivites() { dbSave('ojjc:activites',  DB.activites); }
+function savePresidents(){ dbSave('ojjc:presidents', DB.presidents); }
+function saveCorbeille() { dbSave('ojjc:corbeille',  DB.corbeille); }
+function saveBureau()    { dbSave('ojjc:bureau',     DB.bureau); }
+function saveCantiques() { dbSave('ojjc:cantiques',  DB.cantiques); }
+function saveComments()  { dbSave('ojjc:comments',   DB.comments); }
+function saveSiteLogo()  { dbSave('ojjc:siteLogo',   DB.siteLogo); }
+
+function applyLogoToAllSites() {
+  var logoUrl = DB.siteLogo || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%231A7A3C"/%3E%3Ctext x="50" y="50" font-size="14" text-anchor="middle" fill="white" dy=".3em"%3EOJJC%3C/text%3E%3C/svg%3E';
+  var navImg = document.getElementById('nav-logo-img');
+  if(navImg) navImg.src = logoUrl;
+  var footerImg = document.getElementById('footer-logo-img');
+  if(footerImg) footerImg.src = logoUrl;
+  var carteImg = document.getElementById('carte-logo-img');
+  if(carteImg) carteImg.src = logoUrl;
+}
+
+function handleLogoUpload(e) {
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    pendingLogoData = ev.target.result;
+    var previewContainer = document.getElementById('logo-preview-container');
+    var previewImg = document.getElementById('logo-preview-img');
+    previewImg.src = pendingLogoData;
+    previewContainer.style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveLogo() {
+  if(pendingLogoData) {
+    DB.siteLogo = pendingLogoData;
+    saveSiteLogo();
+    applyLogoToAllSites();
+    showToast('✅ Logo mis à jour sur tout le site !');
+    pendingLogoData = null;
+    document.getElementById('logo-preview-container').style.display = 'none';
+    document.getElementById('logo-file-input').value = '';
+  }
+}
+
+function showToast(msg, color) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = color || 'var(--vert)';
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3500);
+}
+function openModal(id)  { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='page-main')  { updateHeroStat(); renderPublicActivites(); renderPublicPresidents(); renderPublicBureau(); renderPublicCantiques(); renderComments(); }
+  if(id==='page-admin') { refreshAdminStats(); renderMembres(); renderAdminActivites(); renderAdminPresidents(); renderAdminBureau(); renderAdminCantiques(); renderCorbeille(); if(interditAuthorized) renderInterdit(); }
+  if(id==='page-bible') { initBible(); }
+}
+
+function switchMemberTab(tabId, btn) {
+  document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  if(tabId==='tab-carte') refreshCarte();
+}
+
+function switchAdminTab(sId, btn) {
+  if(sId === 'as-interdit' && !interditAuthorized) { openInterditAuth(); return; }
+  document.querySelectorAll('.admin-section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.admin-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(sId).classList.add('active');
+  btn.classList.add('active');
+  if(sId==='as-corbeille') renderCorbeille();
+  if(sId==='as-interdit') renderInterdit();
+  if(sId==='as-bureau') renderAdminBureau();
+  if(sId==='as-cantiques') renderAdminCantiques();
+}
+
+function switchEntite(val, btn) {
+  activeEntite = val;
+  document.querySelectorAll('.entite-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('admin-table-title').textContent = val==='tous' ? '📋 Tous les membres' : '📋 '+val;
+  renderMembres(searchFilter);
+}
+
+function openAdminAuth() {
+  document.getElementById('admin-auth-input').value = '';
+  document.getElementById('admin-auth-error').classList.remove('show');
+  openModal('modal-admin-auth');
+}
+function checkAdminAuth() {
+  var val = document.getElementById('admin-auth-input').value.trim().toUpperCase();
+  var err = document.getElementById('admin-auth-error');
+  err.classList.remove('show');
+  if(val==='OJJC POUR JESUS-CHRIST') {
+    closeModal('modal-admin-auth');
+    showToast('🛡️ Accès administrateur accordé !');
+    showPage('page-admin');
+  } else {
+    err.textContent = "Champion, laisse tomber ce n'est pas à ton niveau 😂🤣";
+    err.classList.add('show');
+    document.getElementById('admin-auth-input').value = '';
+    setTimeout(function(){ err.classList.remove('show'); }, 4000);
+  }
+}
+
+function openInterditAuth() {
+  document.getElementById('interdit-auth-input').value = '';
+  document.getElementById('interdit-auth-error').classList.remove('show');
+  openModal('modal-interdit-auth');
+}
+function checkInterditAuth() {
+  var val = document.getElementById('interdit-auth-input').value.trim().toUpperCase();
+  var err = document.getElementById('interdit-auth-error');
+  err.classList.remove('show');
+  if(val === 'OJJC-2026-2026') {
+    interditAuthorized = true;
+    closeModal('modal-interdit-auth');
+    showToast('🔐 Accès à la zone Interdit accordé !');
+    var interditBtn = document.querySelector('.admin-tab-btn[style*="color:#500050"]');
+    if(interditBtn) switchAdminTab('as-interdit', interditBtn);
+    else document.getElementById('as-interdit').classList.add('active');
+    renderInterdit();
+  } else {
+    err.textContent = "Accès très interdit aux publics";
+    err.classList.add('show');
+    document.getElementById('interdit-auth-input').value = '';
+    setTimeout(function(){ err.classList.remove('show'); }, 4000);
+  }
+}
+
+function openForgotPassword() {
+  closeModal('modal-login');
+  document.getElementById('forgot-username').value = '';
+  document.getElementById('forgot-answer').value = '';
+  document.getElementById('forgot-email').value = '';
+  document.getElementById('forgot-error').classList.remove('show');
+  document.getElementById('forgot-result').style.display = 'none';
+  document.getElementById('forgot-email-section').style.display = 'none';
+  document.getElementById('forgot-btn').textContent = '🔍 Vérifier';
+  openModal('modal-forgot');
+}
+
+var currentForgotUser = null;
+function processForgot() {
+  var username = document.getElementById('forgot-username').value.trim().toLowerCase();
+  var answer = document.getElementById('forgot-answer').value.trim();
+  var err = document.getElementById('forgot-error');
+  err.classList.remove('show');
+  
+  if(!username || !answer) { err.textContent = 'Veuillez remplir tous les champs.'; err.classList.add('show'); return; }
+  
+  var foundUser = null;
+  var foundUsername = null;
+  for(var u in DB.users) {
+    if(u === username || (DB.users[u].memberCode && DB.users[u].memberCode === username)) {
+      foundUser = u; foundUsername = u; break;
+    }
+  }
+  
+  if(!foundUser) { err.textContent = 'Identifiant ou code adhérent introuvable.'; err.classList.add('show'); return; }
+  
+  if(DB.users[foundUser].secretAnswer && DB.users[foundUser].secretAnswer.toLowerCase() === answer.toLowerCase()) {
+    var pwd = ''; try { pwd = atob(DB.users[foundUser].password); } catch(e) { pwd = '???'; }
+    document.getElementById('forgot-password-display').innerHTML = 'Votre mot de passe : <strong>'+pwd+'</strong>';
+    document.getElementById('forgot-result').style.display = 'block';
+    return;
+  }
+  
+  if(!forgotAttempts[foundUser]) forgotAttempts[foundUser] = 0;
+  forgotAttempts[foundUser]++;
+  
+  if(forgotAttempts[foundUser] >= 3) {
+    document.getElementById('forgot-email-section').style.display = 'block';
+    document.getElementById('forgot-btn').textContent = '📧 Envoyer par email';
+    currentForgotUser = foundUser;
+    err.textContent = '3 tentatives échouées. Veuillez entrer votre email pour recevoir votre mot de passe.';
+    err.classList.add('show');
+  } else {
+    err.textContent = 'Réponse incorrecte. Tentative ' + forgotAttempts[foundUser] + '/3.';
+    err.classList.add('show');
+  }
+}
+
+window.sendPasswordByEmail = function() {
+  var email = document.getElementById('forgot-email').value.trim();
+  if(!email) { document.getElementById('forgot-error').textContent = 'Veuillez entrer votre email.'; document.getElementById('forgot-error').classList.add('show'); return; }
+  if(currentForgotUser && DB.users[currentForgotUser]) {
+    var pwd = ''; try { pwd = atob(DB.users[currentForgotUser].password); } catch(e) { pwd = '???'; }
+    alert('📧 Simulation d\'envoi email à ' + email + '\nVotre mot de passe : ' + pwd);
+    document.getElementById('forgot-password-display').innerHTML = 'Un email a été envoyé à ' + email + ' avec votre mot de passe.';
+    document.getElementById('forgot-result').style.display = 'block';
+    document.getElementById('forgot-email-section').style.display = 'none';
+  }
+};
+
+document.getElementById('forgot-btn').onclick = function() {
+  if(document.getElementById('forgot-email-section').style.display === 'block') sendPasswordByEmail();
+  else processForgot();
+};
+
+function registerUser() {
+  var u  = document.getElementById('reg-username').value.trim().toLowerCase();
+  var p  = document.getElementById('reg-password').value;
+  var p2 = document.getElementById('reg-password2').value;
+  var secret = document.getElementById('reg-secret').value.trim();
+  var err = document.getElementById('reg-error');
+  err.classList.remove('show');
+  if(!u||!p||!secret) { err.textContent='Remplis tous les champs !'; err.classList.add('show'); return; }
+  if(p!==p2) { err.textContent='Les mots de passe ne correspondent pas !'; err.classList.add('show'); return; }
+  if(DB.users[u]) { err.textContent="Ce nom d'utilisateur existe déjà !"; err.classList.add('show'); return; }
+  
+  var nextId = Object.keys(DB.users).length + 1;
+  var memberCode = 'ojjc-' + String(nextId).padStart(4, '0');
+  
+  DB.users[u] = { 
+    password: btoa(p), 
+    createdAt: new Date().toISOString(), 
+    secretAnswer: secret,
+    memberCode: memberCode
+  };
+  saveUsers();
+  closeModal('modal-register');
+  showToast('✅ Compte créé ! Votre code adhérent : ' + memberCode + '. Connectez-vous maintenant.');
+  openModal('modal-login');
+}
+
+function loginUser() {
+  var input = document.getElementById('login-username').value.trim().toLowerCase();
+  var p  = document.getElementById('login-password').value;
+  var err = document.getElementById('login-error');
+  err.classList.remove('show');
+  
+  var foundUser = null;
+  for(var u in DB.users) {
+    if(u === input || (DB.users[u].memberCode && DB.users[u].memberCode === input)) {
+      foundUser = u; break;
+    }
+  }
+  
+  if(!foundUser || DB.users[foundUser].password !== btoa(p)) {
+    err.textContent='Identifiant/code ou mot de passe incorrect !';
+    err.classList.add('show'); return;
+  }
+  currentUser = foundUser;
+  closeModal('modal-login');
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+  showToast('🙏 Bienvenue, '+foundUser+' !');
+  document.getElementById('membre-welcome-msg').textContent = 'Connecté en tant que : '+foundUser + ' | Code: ' + DB.users[foundUser].memberCode;
+  loadFiche();
+  showPage('page-membre');
+}
+
+function loadFiche() {
+  var f = DB.fiches[currentUser]; if(!f) return;
+  document.getElementById('f-nom').value         = f.nom||'';
+  document.getElementById('f-contact').value     = f.contact||'';
+  document.getElementById('f-anniversaire').value= f.anniversaire||'';
+  document.getElementById('f-famille').value     = f.famille||'';
+  document.getElementById('f-statut').value      = f.statut||'';
+  document.getElementById('f-residence').value   = f.residence||'';
+  document.getElementById('f-profession').value  = f.profession||'';
+  document.getElementById('f-classe').value      = f.classe||'';
+  document.getElementById('f-annee').value       = f.annee||'';
+  document.querySelectorAll('input[name="entite"]').forEach(function(cb){
+    cb.checked = !!(f.entite && f.entite.indexOf(cb.value)!==-1);
+  });
+  if(f.photo) {
+    currentPhoto = f.photo;
+    var zone = document.getElementById('photo-zone');
+    document.getElementById('upload-placeholder').style.display='none';
+    zone.querySelectorAll('img').forEach(function(i){ i.remove(); });
+    var img = document.createElement('img'); img.src = f.photo;
+    zone.appendChild(img);
+  }
+}
+
+function saveFiche() {
+  if(!currentUser) { showToast('Tu dois être connecté !','var(--rouge)'); return; }
+  var nom    = document.getElementById('f-nom').value.trim();
+  var famille= document.getElementById('f-famille').value;
+  var statut = document.getElementById('f-statut').value;
+  if(!nom||!famille||!statut) { showToast('⚠️ Remplis les champs obligatoires (*)','var(--rouge)'); return; }
+  var entite = [];
+  document.querySelectorAll('input[name="entite"]:checked').forEach(function(c){ entite.push(c.value); });
+  DB.fiches[currentUser] = {
+    nom, contact: document.getElementById('f-contact').value.trim(),
+    anniversaire: document.getElementById('f-anniversaire').value,
+    famille, statut, entite,
+    residence: document.getElementById('f-residence').value,
+    profession: document.getElementById('f-profession').value,
+    classe: document.getElementById('f-classe').value,
+    annee: document.getElementById('f-annee').value,
+    photo: currentPhoto||null,
+    username: currentUser,
+    memberCode: DB.users[currentUser].memberCode,
+    updatedAt: new Date().toISOString()
+  };
+  saveFiches();
+  updateHeroStat();
+  showToast('✅ Fiche enregistrée avec succès !');
+  refreshCarte();
+}
+
+function limitCheckbox(cb, max) {
+  var all = document.querySelectorAll('input[name="entite"]:checked');
+  if(all.length>max) { cb.checked=false; showToast('⚠️ 2 choix maximum !','var(--rouge)'); }
+}
+
+function handlePhotoUpload(e) {
+  var file = e.target.files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    currentPhoto = ev.target.result;
+    var zone = document.getElementById('photo-zone');
+    document.getElementById('upload-placeholder').style.display='none';
+    zone.querySelectorAll('img').forEach(function(i){ i.remove(); });
+    var img = document.createElement('img'); img.src = currentPhoto;
+    zone.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+}
+
+function refreshCarte() {
+  if(!currentUser) return;
+  var f = DB.fiches[currentUser]; if(!f) return;
+  document.getElementById('c-nom').textContent       = f.nom||'NOM ET PRÉNOMS';
+  document.getElementById('c-famille').textContent   = f.famille||'FAMILLE OJJC';
+  document.getElementById('c-contact').textContent   = f.contact||'—';
+  document.getElementById('c-residence').textContent = f.residence||'—';
+  document.getElementById('c-profession').textContent= f.profession||'—';
+  document.getElementById('c-entite').textContent    = (f.entite&&f.entite.length) ? f.entite.join(' / ') : '—';
+  document.getElementById('c-statut').textContent    = f.statut||'STATUT';
+  var photoEl = document.getElementById('carte-photo-el');
+  if(f.photo) {
+    photoEl.innerHTML='';
+    var img = document.createElement('img'); img.src=f.photo;
+    photoEl.appendChild(img);
+  } else { photoEl.innerHTML='👤'; }
+  
+  var versoContainer = document.getElementById('verso-entites-list');
+  versoContainer.innerHTML = '';
+  if(f.entite && f.entite.length) {
+    for(var i=0;i<f.entite.length;i++) {
+      var span = document.createElement('span');
+      span.className = 'carte-verso-item';
+      span.textContent = f.entite[i];
+      versoContainer.appendChild(span);
+    }
+  } else {
+    var span = document.createElement('span');
+    span.className = 'carte-verso-item';
+    span.textContent = 'Aucune entité sélectionnée';
+    versoContainer.appendChild(span);
+  }
+}
+
+function downloadCarte() {
+  if(!currentUser) { showToast('Tu dois être connecté !','var(--rouge)'); return; }
+  showToast('⏳ Génération du PDF…');
+  var recto = document.getElementById('la-carte');
+  var verso = document.getElementById('la-carte-verso');
+  var jsPDF = window.jspdf.jsPDF;
+  html2canvas(recto,{scale:3,useCORS:true,backgroundColor:'#1A7A3C'}).then(function(c1) {
+    html2canvas(verso,{scale:3,useCORS:true,backgroundColor:'#fff'}).then(function(c2) {
+      var pdf = new jsPDF({orientation:'landscape',unit:'mm',format:[96,60]});
+      pdf.addImage(c1.toDataURL('image/png'),'PNG',0,0,96,60);
+      pdf.addPage();
+      pdf.addImage(c2.toDataURL('image/png'),'PNG',0,0,96,60);
+      var nom = ((DB.fiches[currentUser]&&DB.fiches[currentUser].nom)||currentUser).replace(/\s+/g,'_');
+      pdf.save('Carte_OJJC_'+nom+'.pdf');
+      showToast('✅ Carte téléchargée (Recto + Verso) !');
+    });
+  }).catch(function(e){ showToast('⚠️ Erreur PDF','var(--rouge)'); });
+}
+
+function refreshAdminStats() {
+  var vals = Object.values(DB.fiches);
+  var total=vals.length, actif=0, resp=0;
+  vals.forEach(function(f){ if(f.statut==='MEMBRE ACTIF') actif++; if(f.statut==='RESPONSABLE') resp++; });
+  document.getElementById('a-total').textContent = total;
+  document.getElementById('a-actif').textContent = actif;
+  document.getElementById('a-resp').textContent = resp;
+  document.getElementById('a-nb-act').textContent = DB.activites.length;
+  document.getElementById('a-supprimes').textContent = DB.corbeille.length;
+  updateCorbeilleCountBadge();
+}
+
+function updateCorbeilleCountBadge() {
+  var badge = document.getElementById('corbeille-count-badge');
+  if(badge) badge.style.display = DB.corbeille.length ? 'inline-block' : 'none';
+  if(badge) badge.textContent = DB.corbeille.length;
+}
+
+function renderMembres(filter) {
+  if(filter!==undefined) searchFilter=filter;
+  var fiches = DB.fiches;
+  var keys = Object.keys(fiches).filter(function(k){
+    var f = fiches[k];
+    if(activeEntite!=='tous' && !(f.entite&&f.entite.indexOf(activeEntite)!==-1)) return false;
+    if(searchFilter) {
+      var q = searchFilter.toLowerCase();
+      return (f.nom||'').toLowerCase().includes(q)||(f.contact||'').includes(q)||(f.famille||'').toLowerCase().includes(q);
+    }
+    return true;
+  });
+  var tbody = document.getElementById('admin-tbody');
+  if(!keys.length) { tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:2rem;">Aucun membre.</td></tr>'; return; }
+  var html = '';
+  for(var i=0;i<keys.length;i++) {
+    var k = keys[i];
+    var f = fiches[k];
+    var bc = f.statut==='RESPONSABLE' ? 'badge-resp' : 'badge-actif';
+    html += '<tr>'+
+      '<td>'+(i+1)+'</td>'+
+      '<td>'+ (f.nom||'—') +'</td>'+
+      '<td><code>'+ (f.memberCode||DB.users[k]?.memberCode||'—') +'</code></td>'+
+      '<td>'+ (f.contact||'—') +'</td>'+
+      '<td>'+ (f.famille||'—') +'</td>'+
+      '<td>'+ (f.classe||'—') +'</td>'+
+      '<td><span class="badge '+bc+'">'+ (f.statut||'—') +'</span></td>'+
+      '<td><button class="btn-tbl btn-tbl-edit" onclick="openEditMembre(\''+k+'\')">✏️</button> <button class="btn-tbl btn-tbl-del" onclick="deleteMembre(\''+k+'\')">🗑</button></td>'+
+    '</tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function deleteMembre(username) {
+  if(!confirm('Supprimer le membre ?')) return;
+  var fiche = DB.fiches[username];
+  if(fiche) {
+    var archive = Object.assign({}, fiche, { username: username, supprimeLe: new Date().toISOString() });
+    DB.corbeille.push(archive);
+    saveCorbeille();
+  }
+  delete DB.users[username];
+  delete DB.fiches[username];
+  saveUsers(); saveFiches();
+  renderMembres(); refreshAdminStats(); updateHeroStat();
+  updateCorbeilleCountBadge();
+  showToast('🗑 Membre archivé.','var(--rouge)');
+}
+
+function openEditMembre(username) {
+  var f = DB.fiches[username]; if(!f) return;
+  document.getElementById('edit-username').value = username;
+  document.getElementById('edit-nom').value = f.nom||'';
+  document.getElementById('edit-contact').value = f.contact||'';
+  document.getElementById('edit-famille').value = f.famille||'';
+  document.getElementById('edit-statut').value = f.statut||'';
+  document.getElementById('edit-classe').value = f.classe||'';
+  document.getElementById('edit-annee').value = f.annee||'';
+  document.getElementById('edit-residence').value = f.residence||'';
+  document.getElementById('edit-profession').value = f.profession||'';
+  openModal('modal-edit-membre');
+}
+
+function saveEditMembre() {
+  var username = document.getElementById('edit-username').value;
+  if(!DB.fiches[username]) return;
+  DB.fiches[username].nom = document.getElementById('edit-nom').value;
+  DB.fiches[username].contact = document.getElementById('edit-contact').value;
+  DB.fiches[username].famille = document.getElementById('edit-famille').value;
+  DB.fiches[username].statut = document.getElementById('edit-statut').value;
+  DB.fiches[username].classe = document.getElementById('edit-classe').value;
+  DB.fiches[username].annee = document.getElementById('edit-annee').value;
+  DB.fiches[username].residence = document.getElementById('edit-residence').value;
+  DB.fiches[username].profession = document.getElementById('edit-profession').value;
+  saveFiches();
+  closeModal('modal-edit-membre');
+  renderMembres(); refreshAdminStats(); updateHeroStat();
+  showToast('✅ Fiche modifiée !');
+}
+
+function renderInterdit(filter) {
+  if(!interditAuthorized) { document.getElementById('interdit-tbody').innerHTML='<tr><td colspan="6">Accès non autorisé.</td></tr>'; return; }
+  var q = (filter || '').toLowerCase();
+  var tbody = document.getElementById('interdit-tbody');
+  var keys = Object.keys(DB.users);
+  if(!keys.length) { tbody.innerHTML='<tr><td colspan="6">Aucun membre.</td></tr>'; return; }
+  var liste = keys.filter(function(u){
+    if(!q) return true;
+    var f = DB.fiches[u]||{};
+    return u.includes(q)||(f.nom||'').toLowerCase().includes(q)||(f.famille||'').toLowerCase().includes(q);
+  });
+  var html = '';
+  for(var i=0;i<liste.length;i++) {
+    var u = liste[i];
+    var user=DB.users[u]; var f=DB.fiches[u]||{};
+    var pwd=''; try{ pwd=atob(user.password||''); }catch(e){ pwd='???'; }
+    html += '<tr>'+
+      '<td>'+(i+1)+'</td>'+
+      '<td>'+ (f.nom||'<i>Pas de fiche</i>') +'</td>'+
+      '<td><code>'+ (user.memberCode||'—') +'</code></td>'+
+      '<td>@'+u+'</td>'+
+      '<td><span class="pw-blur">'+pwd+'</span></td>'+
+      '<td>'+ (f.famille||'—') +'</td>'+
+    '</tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function exportInterditCSV(){
+  if(!interditAuthorized) return;
+  var keys=Object.keys(DB.users);
+  var lines=[['Nom','Code adhérent','Identifiant','Mot de passe','Famille']];
+  for(var i=0;i<keys.length;i++) {
+    var u=keys[i];
+    var user=DB.users[u]; var f=DB.fiches[u]||{};
+    var pwd=''; try{pwd=atob(user.password||'');}catch(e){pwd='???';}
+    lines.push([f.nom||'',user.memberCode||'',u,pwd,f.famille||'']);
+  }
+  var content = lines.map(row => row.join(';')).join('\n');
+  downloadCSV(content, 'identifiants.csv');
+}
+
+function renderCorbeille(filter) {
+  var q = (filter || '').toLowerCase();
+  var tbody = document.getElementById('corbeille-tbody');
+  if(!DB.corbeille.length) { tbody.innerHTML='<tr><td colspan="8">Corbeille vide.</td></tr>'; return; }
+  var liste = DB.corbeille.slice().reverse();
+  if(q) liste = liste.filter(f=>(f.nom||'').toLowerCase().includes(q));
+  var html = '';
+  for(var i=0;i<liste.length;i++) {
+    var f = liste[i];
+    var dateSuppr = f.supprimeLe ? new Date(f.supprimeLe).toLocaleDateString() : '—';
+    html += '<tr class="corbeille-row"><td>'+(i+1)+'</td><td>'+ (f.nom||'—') +'</td><td>'+ (f.contact||'—') +'</td><td>'+ (f.famille||'—') +'</td><td>'+ (f.classe||'—') +'</td><td>'+ (f.statut||'—') +'</td><td>'+dateSuppr+'</td><td><button class="btn-tbl-restore" onclick="restaurerMembre(\''+f.username+'\')">♻️</button> <button class="btn-tbl-purge" onclick="supprimerDefinitivement(\''+f.username+'\')">❌</button></td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function restaurerMembre(username) {
+  var idx = DB.corbeille.findIndex(f=>f.username===username);
+  if(idx===-1) return;
+  var f = DB.corbeille[idx];
+  DB.fiches[username] = f;
+  DB.users[username] = { password: btoa('ojjc2025'), createdAt: new Date().toISOString(), secretAnswer: f.secretAnswer || '', memberCode: f.memberCode };
+  DB.corbeille.splice(idx,1);
+  saveFiches(); saveUsers(); saveCorbeille();
+  renderCorbeille(); refreshAdminStats(); updateHeroStat();
+  showToast('Membre restauré');
+}
+
+function supprimerDefinitivement(username) {
+  if(!confirm('Supprimer définitivement ?')) return;
+  DB.corbeille = DB.corbeille.filter(f=>f.username!==username);
+  saveCorbeille();
+  renderCorbeille();
+  refreshAdminStats();
+}
+
+function viderCorbeille() {
+  if(confirm('Vider définitivement la corbeille ?')) { DB.corbeille=[]; saveCorbeille(); renderCorbeille(); refreshAdminStats(); }
+}
+
+function exportCorbeilleCSV() {
+  var lines=[['Nom','Contact','Famille','Classe','Statut','Date suppression']];
+  for(var f of DB.corbeille) lines.push([f.nom||'',f.contact||'',f.famille||'',f.classe||'',f.statut||'',f.supprimeLe]);
+  downloadCSV(lines.map(l=>l.join(';')).join('\n'), 'corbeille.csv');
+}
+
+function downloadCSV(content, filename) {
+  var blob=new Blob(["\uFEFF"+content],{type:'text/csv'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  var rows=Object.values(DB.fiches);
+  if(!rows.length) return;
+  var headers=['Nom','Contact','Famille','Classe','Résidence','Profession','Statut','Année','Code'];
+  var lines=[headers.join(';')];
+  for(var f of rows) lines.push([f.nom||'',f.contact||'',f.famille||'',f.classe||'',f.residence||'',f.profession||'',f.statut||'',f.annee||'',f.memberCode||''].map(v=>'"'+v+'"').join(';'));
+  downloadCSV(lines.join('\n'), 'membres.csv');
+}
+function exportCSVEntite() {
+  if(activeEntite==='tous') return;
+  var rows=Object.values(DB.fiches).filter(f=>f.entite&&f.entite.indexOf(activeEntite)!==-1);
+  if(!rows.length) return;
+  var headers=['Nom','Contact','Famille','Classe','Résidence','Profession','Statut','Année','Code'];
+  var lines=[headers.join(';')];
+  for(var f of rows) lines.push([f.nom||'',f.contact||'',f.famille||'',f.classe||'',f.residence||'',f.profession||'',f.statut||'',f.annee||'',f.memberCode||''].map(v=>'"'+v+'"').join(';'));
+  downloadCSV(lines.join('\n'), 'entite_'+activeEntite+'.csv');
+}
+
+function handleActMedia(e) {
+  var files=Array.from(e.target.files);
+  var preview=document.getElementById('act-media-preview');
+  for(var i=0;i<files.length;i++) {
+    var file=files[i];
+    var reader=new FileReader();
+    reader.onload=(function(f){ return function(ev){
+      var idx=actMediaData.length;
+      actMediaData.push({dataUrl:ev.target.result,type:f.type});
+      var item=document.createElement('div'); item.className='media-preview-item';
+      if(f.type.startsWith('video')){ var vid=document.createElement('video'); vid.src=ev.target.result; vid.muted=true; item.appendChild(vid); }
+      else { var img=document.createElement('img'); img.src=ev.target.result; item.appendChild(img); }
+      var rm=document.createElement('button'); rm.className='media-preview-remove'; rm.textContent='✕';
+      rm.onclick=(function(i,el){ return function(){ actMediaData[i]=null; el.remove(); }; })(idx,item);
+      item.appendChild(rm); preview.appendChild(item);
+    }; })(file);
+    reader.readAsDataURL(file);
+  }
+}
+
+function addActivite() {
+  var titre=document.getElementById('act-titre').value.trim();
+  if(!titre) return;
+  var medias=actMediaData.filter(m=>m!==null);
+  DB.activites.unshift({id:Date.now(), titre, date:document.getElementById('act-date').value, desc:document.getElementById('act-desc').value.trim(), medias});
+  saveActivites();
+  document.getElementById('act-titre').value=''; document.getElementById('act-date').value=''; document.getElementById('act-desc').value='';
+  document.getElementById('act-media-preview').innerHTML=''; actMediaData=[];
+  renderAdminActivites(); renderPublicActivites();
+  showToast('Activité ajoutée');
+}
+
+function deleteActivite(id) { DB.activites=DB.activites.filter(a=>a.id!==id); saveActivites(); renderAdminActivites(); renderPublicActivites(); }
+function renderAdminActivites() {
+  var c=document.getElementById('activites-admin-list');
+  if(!DB.activites.length) { c.innerHTML='<p>Aucune activité</p>'; return; }
+  var html='';
+  for(var a of DB.activites) {
+    var thumb='<div class="act-admin-thumb">📸</div>';
+    if(a.medias&&a.medias[0]) thumb='<div class="act-admin-thumb"><img src="'+a.medias[0].dataUrl+'"></div>';
+    var dateStr=a.date?new Date(a.date).toLocaleDateString():'—';
+    html+='<div class="act-admin-card">'+thumb+'<div><div class="act-admin-titre">'+a.titre+'</div><div class="act-admin-date">'+dateStr+'</div>'+(a.desc?'<div>'+a.desc+'</div>':'')+'<button class="btn-tbl-del" onclick="deleteActivite('+a.id+')">Supprimer</button></div></div>';
+  }
+  c.innerHTML=html;
+}
+function renderPublicActivites() {
+  var grid=document.getElementById('activites-pub');
+  if(!grid) return;
+  if(!DB.activites.length) { grid.innerHTML='<div>Aucune activité</div>'; return; }
+  var html='';
+  for(var a of DB.activites) {
+    var dateStr=a.date?new Date(a.date).toLocaleDateString():'';
+    var mediaHtml='<div class="activite-media-placeholder">📸</div>';
+    if(a.medias&&a.medias[0]) mediaHtml='<img class="activite-media" src="'+a.medias[0].dataUrl+'">';
+    html+='<div class="activite-card">'+mediaHtml+'<div class="activite-body">'+(dateStr?'<div class="activite-date">'+dateStr+'</div>':'')+'<div class="activite-titre">'+a.titre+'</div>'+(a.desc?'<div class="activite-desc">'+a.desc+'</div>':'')+'</div></div>';
+  }
+  grid.innerHTML=html;
+}
+
+function addCantique() {
+  var titre=document.getElementById('cantique-titre').value.trim();
+  var type=document.getElementById('cantique-type').value;
+  var file=document.getElementById('cantique-file').files[0];
+  if(!titre||!file) return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    DB.cantiques.unshift({id:Date.now(), titre, type, dataUrl:ev.target.result, fileName:file.name});
+    saveCantiques();
+    renderAdminCantiques(); renderPublicCantiques();
+    showToast('Cantique ajouté');
+  };
+  reader.readAsDataURL(file);
+}
+function deleteCantique(id){ DB.cantiques=DB.cantiques.filter(c=>c.id!==id); saveCantiques(); renderAdminCantiques(); renderPublicCantiques(); }
+function renderAdminCantiques() {
+  var c=document.getElementById('cantiques-admin-list');
+  if(!c) return;
+  if(!DB.cantiques.length){ c.innerHTML='<p>Aucun cantique</p>'; return; }
+  var html='';
+  for(var cant of DB.cantiques) html+='<div class="cantique-card"><div class="cantique-icon">'+(cant.type==='Audio'?'🎵':'🎬')+'</div><div><b>'+cant.titre+'</b><br>'+cant.type+'</div><button class="btn-tbl-del" onclick="deleteCantique('+cant.id+')">🗑</button></div>';
+  c.innerHTML=html;
+}
+function renderPublicCantiques() {
+  var c=document.getElementById('cantiques-public-list');
+  if(!c) return;
+  if(!DB.cantiques.length){ c.innerHTML='<div>Aucun cantique</div>'; return; }
+  var html='';
+  for(var cant of DB.cantiques){
+    var display='';
+    if(cant.type==='Audio') display='<audio controls src="'+cant.dataUrl+'"></audio>';
+    else if(cant.type==='Vidéo') display='<video controls src="'+cant.dataUrl+'" style="width:100%"></video>';
+    else display='<a href="'+cant.dataUrl+'" download class="btn-tbl-edit">📥 Télécharger PDF</a>';
+    html+='<div class="cantique-card"><div class="cantique-icon">'+(cant.type==='Audio'?'🎵':'🎬')+'</div><div><b>'+cant.titre+'</b><br>'+display+'</div></div>';
+  }
+  c.innerHTML=html;
+}
+
+function addComment() {
+  var name=document.getElementById('comment-name').value.trim();
+  var text=document.getElementById('comment-text').value.trim();
+  if(!name||!text) return;
+  DB.comments.unshift({id:Date.now(), name, text, date:new Date().toLocaleString()});
+  saveComments();
+  document.getElementById('comment-name').value=''; document.getElementById('comment-text').value='';
+  renderComments();
+}
+function renderComments() {
+  var c=document.getElementById('comments-list');
+  if(!c) return;
+  if(!DB.comments.length){ c.innerHTML='<p>Soyez le premier à commenter</p>'; return; }
+  var html='';
+  for(var com of DB.comments) html+='<div class="comment-card"><div class="comment-name">'+com.name+'</div><div class="comment-text">'+com.text+'</div><div class="comment-date">'+com.date+'</div></div>';
+  c.innerHTML=html;
+}
+
+var currentPresPhoto=null;
+function handlePresPhoto(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(ev){ currentPresPhoto=ev.target.result; document.getElementById('pres-photo-preview').innerHTML='<div class="media-preview-item"><img src="'+currentPresPhoto+'"></div>'; };
+  reader.readAsDataURL(file);
+}
+function addPresident() {
+  var nom=document.getElementById('pres-nom').value.trim();
+  var periode=document.getElementById('pres-periode').value.trim();
+  if(!nom||!periode) return;
+  DB.presidents.push({id:Date.now(), nom, periode, note:document.getElementById('pres-note').value.trim(), photo:currentPresPhoto});
+  savePresidents();
+  document.getElementById('pres-nom').value=''; document.getElementById('pres-periode').value=''; document.getElementById('pres-note').value='';
+  document.getElementById('pres-photo-preview').innerHTML=''; currentPresPhoto=null;
+  renderAdminPresidents(); renderPublicPresidents();
+}
+function deletePresident(id){ DB.presidents=DB.presidents.filter(p=>p.id!==id); savePresidents(); renderAdminPresidents(); renderPublicPresidents(); }
+function renderAdminPresidents(){
+  var c=document.getElementById('presidents-admin-list');
+  if(!c) return;
+  if(!DB.presidents.length){ c.innerHTML='<p>Aucun président</p>'; return; }
+  var html='';
+  for(var p of DB.presidents) html+='<div class="pres-admin-card"><div style="width:46px;height:46px;border-radius:50%;background:var(--vert);display:flex;align-items:center;justify-content:center;overflow:hidden;">'+(p.photo?'<img src="'+p.photo+'" style="width:100%;">':'👑')+'</div><div><b>'+p.nom+'</b><br>'+p.periode+'<br>'+ (p.note||'') +'</div><button class="btn-tbl-del" onclick="deletePresident('+p.id+')">🗑</button></div>';
+  c.innerHTML=html;
+}
+function renderPublicPresidents(){
+  var c=document.getElementById('presidents-pub');
+  if(!c) return;
+  if(!DB.presidents.length){ c.innerHTML='<div>Aucun président</div>'; return; }
+  var html='';
+  for(var p of DB.presidents) html+='<div class="president-card"><div class="president-avatar">'+(p.photo?'<img src="'+p.photo+'">':'👑')+'</div><div class="president-nom">'+p.nom+'</div><div class="president-periode">'+p.periode+'</div>'+(p.note?'<div class="president-note">'+p.note+'</div>':'')+'</div>';
+  c.innerHTML=html;
+}
+
+var currentBureauPhoto=null;
+function handleBureauPhoto(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(ev){ currentBureauPhoto=ev.target.result; document.getElementById('bureau-photo-preview').innerHTML='<div class="media-preview-item"><img src="'+currentBureauPhoto+'"></div>'; };
+  reader.readAsDataURL(file);
+}
+function addBureauMembre(){
+  var nom=document.getElementById('bureau-nom').value.trim();
+  var mandat=document.getElementById('bureau-mandat').value.trim();
+  var resp=document.getElementById('bureau-resp').value.trim();
+  if(!nom||!mandat||!resp) return;
+  DB.bureau.push({id:Date.now(), nom, mandat, responsabilite:resp, photo:currentBureauPhoto});
+  saveBureau();
+  document.getElementById('bureau-nom').value=''; document.getElementById('bureau-mandat').value=''; document.getElementById('bureau-resp').value='';
+  document.getElementById('bureau-photo-preview').innerHTML=''; currentBureauPhoto=null;
+  renderAdminBureau(); renderPublicBureau();
+}
+function deleteBureauMembre(id){ DB.bureau=DB.bureau.filter(b=>b.id!==id); saveBureau(); renderAdminBureau(); renderPublicBureau(); }
+function openEditBureau(id){
+  var m=DB.bureau.find(b=>b.id===id);
+  if(!m) return;
+  document.getElementById('edit-bureau-id').value=id;
+  document.getElementById('edit-bureau-nom').value=m.nom;
+  document.getElementById('edit-bureau-mandat').value=m.mandat;
+  document.getElementById('edit-bureau-resp').value=m.responsabilite;
+  openModal('modal-edit-bureau');
+}
+function saveEditBureau(){
+  var id=parseInt(document.getElementById('edit-bureau-id').value);
+  var idx=DB.bureau.findIndex(b=>b.id===id);
+  if(idx===-1) return;
+  DB.bureau[idx].nom=document.getElementById('edit-bureau-nom').value;
+  DB.bureau[idx].mandat=document.getElementById('edit-bureau-mandat').value;
+  DB.bureau[idx].responsabilite=document.getElementById('edit-bureau-resp').value;
+  saveBureau();
+  closeModal('modal-edit-bureau');
+  renderAdminBureau(); renderPublicBureau();
+}
+function renderAdminBureau(){
+  var c=document.getElementById('bureau-admin-list');
+  if(!c) return;
+  if(!DB.bureau.length){ c.innerHTML='<p>Aucun membre</p>'; return; }
+  var html='';
+  for(var m of DB.bureau) html+='<div class="bureau-admin-card"><div class="bureau-photo">'+(m.photo?'<img src="'+m.photo+'">':'👤')+'</div><div><b>'+m.nom+'</b><br>'+m.mandat+'<br>'+m.responsabilite+'</div><button class="btn-tbl-edit" onclick="openEditBureau('+m.id+')">✏️</button><button class="btn-tbl-del" onclick="deleteBureauMembre('+m.id+')">🗑</button></div>';
+  c.innerHTML=html;
+}
+function renderPublicBureau(){
+  var c=document.getElementById('bureau-public-list');
+  if(!c) return;
+  if(!DB.bureau.length){ c.innerHTML='<div>Aucun membre du bureau</div>'; return; }
+  var mandats={};
+  for(var m of DB.bureau){ if(!mandats[m.mandat]) mandats[m.mandat]=[]; mandats[m.mandat].push(m); }
+  var html='';
+  for(var mandat in mandats){
+    html+='<div class="mandat-group"><div class="mandat-title">📅 Bureau '+mandat+'</div><div class="presidents-grid">';
+    for(var m of mandats[mandat]) html+='<div class="president-card"><div class="president-avatar">'+(m.photo?'<img src="'+m.photo+'">':'👤')+'</div><div class="president-nom">'+m.nom+'</div><div class="president-periode">'+m.responsabilite+'</div><div class="president-note">Mandat: '+m.mandat+'</div></div>';
+    html+='</div></div>';
+  }
+  c.innerHTML=html;
+}
+
+// ============================================================
+// BIBLE EN LIGNE AVEC API ALLELUIA.FR
+// ============================================================
+function initBible() {
+  var versionsContainer = document.getElementById('bible-versions');
+  versionsContainer.innerHTML = '';
+  var versions = ['LSG', 'S21', 'PDV2017'];
+  var versionNames = { 'LSG': 'Louis Segond (1910)', 'S21': 'Segond 21', 'PDV2017': 'Parole de Vie' };
+  
+  for(var v of versions) {
+    var btn = document.createElement('button');
+    btn.className = 'bible-version-btn' + (v === currentBibleVersion ? ' active' : '');
+    btn.textContent = versionNames[v];
+    btn.onclick = (function(ver){ return function(){ switchBibleVersion(ver); }; })(v);
+    versionsContainer.appendChild(btn);
+  }
+  loadBooks();
+}
+
+function switchBibleVersion(version) {
+  currentBibleVersion = version;
+  var btns = document.querySelectorAll('.bible-version-btn');
+  for(var i=0;i<btns.length;i++) {
+    btns[i].classList.remove('active');
+    if((version === 'LSG' && btns[i].textContent === 'Louis Segond (1910)') ||
+       (version === 'S21' && btns[i].textContent === 'Segond 21') ||
+       (version === 'PDV2017' && btns[i].textContent === 'Parole de Vie')) {
+      btns[i].classList.add('active');
+    }
+  }
+  loadBooks();
+}
+
+function loadBooks() {
+  var container = document.getElementById('bible-content');
+  var html = '<div class="bible-loading">📖 Chargement des livres...</div>';
+  container.innerHTML = html;
+  
+  // Utilisation de l'API bible-api.com qui est fiable
+  setTimeout(function() {
+    var html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.5rem;">';
+    for(var i=0;i<bibleBooks.length;i++) {
+      html += '<div class="bible-book" onclick="loadChapters(\''+bibleBooks[i]+'\')">'+bibleBooks[i]+'</div>';
+    }
+    html += '</div>';
+    container.innerHTML = html;
+  }, 300);
+}
+
+function loadChapters(book) {
+  var container = document.getElementById('bible-content');
+  container.innerHTML = '<div class="bible-loading">📖 Chargement des chapitres de '+book+'...</div>';
+  
+  // Pour la plupart des livres, on utilise un nombre standard de chapitres
+  var maxChapters = getMaxChapters(book);
+  var html = '<button onclick="loadBooks()" style="background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;margin-bottom:1rem;cursor:pointer;">← Retour aux livres</button>';
+  html += '<h3 style="margin-bottom:1rem;">'+book+'</h3><div style="display:flex;flex-wrap:wrap;gap:0.5rem;">';
+  for(var i=1;i<=maxChapters;i++) {
+    html += '<div class="bible-chapter" onclick="loadVerses(\''+book+'\','+i+')">Chapitre '+i+'</div>';
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function getMaxChapters(book) {
+  var chapters = {
+    "Genèse":50,"Exode":40,"Lévitique":27,"Nombres":36,"Deutéronome":34,"Josué":24,"Juges":21,"Ruth":4,
+    "1 Samuel":31,"2 Samuel":24,"1 Rois":22,"2 Rois":25,"1 Chroniques":29,"2 Chroniques":36,"Esdras":10,
+    "Néhémie":13,"Esther":10,"Job":42,"Psaumes":150,"Proverbes":31,"Ecclésiaste":12,"Cantique des Cantiques":8,
+    "Ésaïe":66,"Jérémie":52,"Lamentations":5,"Ézéchiel":48,"Daniel":12,"Osée":14,"Joël":4,"Amos":9,
+    "Abdias":1,"Jonas":4,"Michée":7,"Nahum":3,"Habakuk":3,"Sophonie":3,"Aggée":2,"Zacharie":14,"Malachie":4,
+    "Matthieu":28,"Marc":16,"Luc":24,"Jean":21,"Actes":28,"Romains":16,"1 Corinthiens":16,"2 Corinthiens":13,
+    "Galates":6,"Éphésiens":6,"Philippiens":4,"Colossiens":4,"1 Thessaloniciens":5,"2 Thessaloniciens":3,
+    "1 Timothée":6,"2 Timothée":4,"Tite":3,"Philémon":1,"Hébreux":13,"Jacques":5,"1 Pierre":5,"2 Pierre":3,
+    "1 Jean":5,"2 Jean":1,"3 Jean":1,"Jude":1,"Apocalypse":22
+  };
+  return chapters[book] || 30;
+}
+
+function loadVerses(book, chapter) {
+  var container = document.getElementById('bible-content');
+  container.innerHTML = '<div class="bible-loading">📖 Chargement du chapitre '+chapter+' de '+book+' (version '+currentBibleVersion+')...</div>';
+  
+  var versionParam = '';
+  if(currentBibleVersion === 'LSG') versionParam = 'lsg';
+  else if(currentBibleVersion === 'S21') versionParam = 's21';
+  else versionParam = 'pdv2017';
+  
+  var bookLower = book.toLowerCase();
+  var bookMap = {
+    "genèse":"genese","exode":"exode","lévitique":"levitique","nombres":"nombres","deutéronome":"deuteronome",
+    "josué":"josue","juges":"juges","ruth":"ruth","1 samuel":"1samuel","2 samuel":"2samuel",
+    "1 rois":"1rois","2 rois":"2rois","1 chroniques":"1chroniques","2 chroniques":"2chroniques",
+    "esdras":"esdras","néhémie":"nehemie","esther":"esther","job":"job","psaumes":"psaumes",
+    "proverbes":"proverbes","ecclésiaste":"ecclesiaste","cantique des cantiques":"cantique",
+    "ésaïe":"esaie","jérémie":"jeremie","lamentations":"lamentations","ézéchiel":"ezekiel",
+    "daniel":"daniel","osée":"osee","joël":"joel","amos":"amos","abdias":"abdias","jonas":"jonas",
+    "michée":"michee","nahum":"nahum","habakuk":"habakuk","sophonie":"sophonie","aggée":"aggee",
+    "zacharie":"zacharie","malachie":"malachie","matthieu":"matthieu","marc":"marc","luc":"luc",
+    "jean":"jean","actes":"actes","romains":"romains","1 corinthiens":"1corinthiens",
+    "2 corinthiens":"2corinthiens","galates":"galates","éphésiens":"ephesiens","philippiens":"philippiens",
+    "colossiens":"colossiens","1 thessaloniciens":"1thessaloniciens","2 thessaloniciens":"2thessaloniciens",
+    "1 timothée":"1timothee","2 timothée":"2timothee","tite":"tite","philémon":"philemon",
+    "hébreux":"hebreux","jacques":"jacques","1 pierre":"1pierre","2 pierre":"2pierre","1 jean":"1jean",
+    "2 jean":"2jean","3 jean":"3jean","jude":"jude","apocalypse":"apocalypse"
+  };
+  
+  var bookKey = bookMap[bookLower] || bookLower.replace(/ /g, '');
+  
+  var url = `https://bible-api.com/${bookKey}+${chapter}?translation=${versionParam}`;
+  
+  fetch(url)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if(data.error || !data.verses) {
+        container.innerHTML = '<div class="bible-error">❌ Erreur de chargement. Veuillez réessayer.</div><button onclick="loadChapters(\''+book+'\')" style="margin-top:1rem;background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;cursor:pointer;">← Retour</button>';
+        return;
+      }
+      var html = '<button onclick="loadChapters(\''+book+'\')" style="background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;margin-bottom:1rem;cursor:pointer;">← Retour aux chapitres</button>';
+      html += '<h3>'+book+' '+chapter+'</h3><div style="margin-top:1rem;">';
+      for(var i=0;i<data.verses.length;i++) {
+        html += '<div class="bible-verse"><strong>'+data.verses[i].verse+'</strong> '+data.verses[i].text+'</div>';
+      }
+      html += '</div>';
+      container.innerHTML = html;
+    })
+    .catch(function(err) {
+      console.error(err);
+      container.innerHTML = '<div class="bible-error">❌ Impossible de charger les versets. Vérifiez votre connexion internet.</div><button onclick="loadChapters(\''+book+'\')" style="margin-top:1rem;background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;cursor:pointer;">← Retour</button>';
+    });
+}
+
+function searchBibleVerse() {
+  var query = document.getElementById('bible-search-input').value.trim();
+  if(!query) { showToast('⚠️ Entrez une référence biblique (ex: Jean 3:16)','var(--rouge)'); return; }
+  
+  var container = document.getElementById('bible-content');
+  container.innerHTML = '<div class="bible-loading">🔍 Recherche de "'+query+'"...</div>';
+  
+  var versionParam = '';
+  if(currentBibleVersion === 'LSG') versionParam = 'lsg';
+  else if(currentBibleVersion === 'S21') versionParam = 's21';
+  else versionParam = 'pdv2017';
+  
+  fetch(`https://bible-api.com/${encodeURIComponent(query)}?translation=${versionParam}`)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if(data.error || !data.verses) {
+        container.innerHTML = '<div class="bible-error">❌ Aucun résultat trouvé pour "'+query+'"</div><button onclick="loadBooks()" style="margin-top:1rem;background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;cursor:pointer;">← Parcourir la Bible</button>';
+        return;
+      }
+      var html = '<button onclick="loadBooks()" style="background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;margin-bottom:1rem;cursor:pointer;">← Parcourir la Bible</button>';
+      html += '<h3>Résultat pour : '+query+'</h3><div style="margin-top:1rem;">';
+      for(var i=0;i<data.verses.length;i++) {
+        html += '<div class="bible-verse"><strong>'+data.reference+'</strong><br>'+data.text+'</div>';
+        break;
+      }
+      html += '</div>';
+      container.innerHTML = html;
+    })
+    .catch(function() {
+      container.innerHTML = '<div class="bible-error">❌ Erreur de recherche. Vérifiez votre connexion.</div><button onclick="loadBooks()" style="margin-top:1rem;background:var(--vert);color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:50px;cursor:pointer;">← Parcourir la Bible</button>';
+    });
+}
+
+function updateHeroStat() {
+  var el=document.getElementById('hero-stat-membres');
+  if(el) el.textContent=Object.keys(DB.fiches).length;
+}
+
+document.addEventListener('click', function(e) {
+  if(e.target.classList && e.target.classList.contains('pw-blur')) e.target.classList.toggle('revealed');
+});
+document.querySelectorAll('.modal').forEach(m=>{ m.addEventListener('click',function(e){ if(e.target===m) m.classList.remove('active'); }); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal.active').forEach(m=>m.classList.remove('active')); });
+
+initDB();
+</script>
+</body>
+</html>
